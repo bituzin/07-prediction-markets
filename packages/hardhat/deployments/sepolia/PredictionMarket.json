@@ -1,0 +1,1103 @@
+{
+  "address": "0x9e660AAf17E01162468Bf686ed4D637E0e3F7686",
+  "abi": [
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "_liquidityProvider",
+          "type": "address"
+        },
+        {
+          "internalType": "address",
+          "name": "_oracle",
+          "type": "address"
+        },
+        {
+          "internalType": "string",
+          "name": "_question",
+          "type": "string"
+        },
+        {
+          "internalType": "uint256",
+          "name": "_initialTokenValue",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint8",
+          "name": "_initialYesProbability",
+          "type": "uint8"
+        },
+        {
+          "internalType": "uint8",
+          "name": "_percentageToLock",
+          "type": "uint8"
+        }
+      ],
+      "stateMutability": "payable",
+      "type": "constructor"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "owner",
+          "type": "address"
+        }
+      ],
+      "name": "OwnableInvalidOwner",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "account",
+          "type": "address"
+        }
+      ],
+      "name": "OwnableUnauthorizedAccount",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "PredictionMarket__AmountMustBeGreaterThanZero",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "PredictionMarket__ETHTransferFailed",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "_tradingAmount",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "_allowance",
+          "type": "uint256"
+        }
+      ],
+      "name": "PredictionMarket__InsufficientAllowance",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "_tradingAmount",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "_userBalance",
+          "type": "uint256"
+        }
+      ],
+      "name": "PredictionMarket__InsufficientBalance",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "PredictionMarket__InsufficientLiquidity",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "enum PredictionMarket.Outcome",
+          "name": "_outcome",
+          "type": "uint8"
+        },
+        {
+          "internalType": "uint256",
+          "name": "_amountToken",
+          "type": "uint256"
+        }
+      ],
+      "name": "PredictionMarket__InsufficientTokenReserve",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "PredictionMarket__InsufficientWinningTokens",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "PredictionMarket__InvalidPercentageToLock",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "PredictionMarket__InvalidProbability",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "PredictionMarket__MustProvideETHForInitialLiquidity",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "PredictionMarket__MustSendExactETHAmount",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "PredictionMarket__OnlyOracleCanReport",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "PredictionMarket__OwnerCannotCall",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "PredictionMarket__PredictionAlreadyReported",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "PredictionMarket__PredictionNotReported",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "PredictionMarket__TokenTransferFailed",
+      "type": "error"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "provider",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "ethAmount",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "tokensAmount",
+          "type": "uint256"
+        }
+      ],
+      "name": "LiquidityAdded",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "provider",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "ethAmount",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "tokensAmount",
+          "type": "uint256"
+        }
+      ],
+      "name": "LiquidityRemoved",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "oracle",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "enum PredictionMarket.Outcome",
+          "name": "winningOutcome",
+          "type": "uint8"
+        },
+        {
+          "indexed": false,
+          "internalType": "address",
+          "name": "winningToken",
+          "type": "address"
+        }
+      ],
+      "name": "MarketReported",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "resolver",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "totalEthToSend",
+          "type": "uint256"
+        }
+      ],
+      "name": "MarketResolved",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "previousOwner",
+          "type": "address"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "newOwner",
+          "type": "address"
+        }
+      ],
+      "name": "OwnershipTransferred",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "buyer",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "enum PredictionMarket.Outcome",
+          "name": "outcome",
+          "type": "uint8"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "amount",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "ethAmount",
+          "type": "uint256"
+        }
+      ],
+      "name": "TokensPurchased",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "seller",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "enum PredictionMarket.Outcome",
+          "name": "outcome",
+          "type": "uint8"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "amount",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "ethAmount",
+          "type": "uint256"
+        }
+      ],
+      "name": "TokensSold",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "redeemer",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "amount",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "ethAmount",
+          "type": "uint256"
+        }
+      ],
+      "name": "WinningTokensRedeemed",
+      "type": "event"
+    },
+    {
+      "inputs": [],
+      "name": "addLiquidity",
+      "outputs": [],
+      "stateMutability": "payable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "enum PredictionMarket.Outcome",
+          "name": "_outcome",
+          "type": "uint8"
+        },
+        {
+          "internalType": "uint256",
+          "name": "_amountTokenToBuy",
+          "type": "uint256"
+        }
+      ],
+      "name": "buyTokensWithETH",
+      "outputs": [],
+      "stateMutability": "payable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "enum PredictionMarket.Outcome",
+          "name": "_outcome",
+          "type": "uint8"
+        },
+        {
+          "internalType": "uint256",
+          "name": "_tradingAmount",
+          "type": "uint256"
+        }
+      ],
+      "name": "getBuyPriceInEth",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "getPrediction",
+      "outputs": [
+        {
+          "internalType": "string",
+          "name": "question",
+          "type": "string"
+        },
+        {
+          "internalType": "string",
+          "name": "outcome1",
+          "type": "string"
+        },
+        {
+          "internalType": "string",
+          "name": "outcome2",
+          "type": "string"
+        },
+        {
+          "internalType": "address",
+          "name": "oracle",
+          "type": "address"
+        },
+        {
+          "internalType": "uint256",
+          "name": "initialTokenValue",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "yesTokenReserve",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "noTokenReserve",
+          "type": "uint256"
+        },
+        {
+          "internalType": "bool",
+          "name": "isReported",
+          "type": "bool"
+        },
+        {
+          "internalType": "address",
+          "name": "yesToken",
+          "type": "address"
+        },
+        {
+          "internalType": "address",
+          "name": "noToken",
+          "type": "address"
+        },
+        {
+          "internalType": "address",
+          "name": "winningToken",
+          "type": "address"
+        },
+        {
+          "internalType": "uint256",
+          "name": "ethCollateral",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "lpTradingRevenue",
+          "type": "uint256"
+        },
+        {
+          "internalType": "address",
+          "name": "predictionMarketOwner",
+          "type": "address"
+        },
+        {
+          "internalType": "uint256",
+          "name": "initialProbability",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "percentageLocked",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "enum PredictionMarket.Outcome",
+          "name": "_outcome",
+          "type": "uint8"
+        },
+        {
+          "internalType": "uint256",
+          "name": "_tradingAmount",
+          "type": "uint256"
+        }
+      ],
+      "name": "getSellPriceInEth",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "i_initialTokenValue",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "i_initialYesProbability",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "i_noToken",
+      "outputs": [
+        {
+          "internalType": "contract PredictionMarketToken",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "i_oracle",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "i_percentageLocked",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "i_yesToken",
+      "outputs": [
+        {
+          "internalType": "contract PredictionMarketToken",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "owner",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "_amount",
+          "type": "uint256"
+        }
+      ],
+      "name": "redeemWinningTokens",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "_ethToWithdraw",
+          "type": "uint256"
+        }
+      ],
+      "name": "removeLiquidity",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "renounceOwnership",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "enum PredictionMarket.Outcome",
+          "name": "_winningOutcome",
+          "type": "uint8"
+        }
+      ],
+      "name": "report",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "resolveMarketAndWithdraw",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "ethRedeemed",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "s_ethCollateral",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "s_isReported",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "s_lpTradingRevenue",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "s_question",
+      "outputs": [
+        {
+          "internalType": "string",
+          "name": "",
+          "type": "string"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "s_winningToken",
+      "outputs": [
+        {
+          "internalType": "contract PredictionMarketToken",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "enum PredictionMarket.Outcome",
+          "name": "_outcome",
+          "type": "uint8"
+        },
+        {
+          "internalType": "uint256",
+          "name": "_tradingAmount",
+          "type": "uint256"
+        }
+      ],
+      "name": "sellTokensForEth",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "newOwner",
+          "type": "address"
+        }
+      ],
+      "name": "transferOwnership",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    }
+  ],
+  "transactionHash": "0x316729991c2db7079aae8375074956167ee80b8b0c5c891bca4d2d3ab94098e1",
+  "receipt": {
+    "to": null,
+    "from": "0xF748A2D0D604C2b72d4E45535ed748714746E154",
+    "contractAddress": "0x9e660AAf17E01162468Bf686ed4D637E0e3F7686",
+    "transactionIndex": 55,
+    "gasUsed": "3440498",
+    "logsBloom": "0x00000000400000000100000008000000000000000000000000800000000000000000000000000000000000000000000000000000000000000000000000001000000000000000000400004008000000000081000000000000000000000000000000000001020000000000000000800800000800010000000000000010000000400000000000000000000000000008000000000000000000000000000000000000000000000000080000000000000000000000000000000000000000000000000000000002000000000000000000000000002000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000004",
+    "blockHash": "0x63624edc2afb659be047931fcfcdb594da6c9dab3b9ba364f284e005dc003793",
+    "transactionHash": "0x316729991c2db7079aae8375074956167ee80b8b0c5c891bca4d2d3ab94098e1",
+    "logs": [
+      {
+        "transactionIndex": 55,
+        "blockNumber": 9581345,
+        "transactionHash": "0x316729991c2db7079aae8375074956167ee80b8b0c5c891bca4d2d3ab94098e1",
+        "address": "0x9e660AAf17E01162468Bf686ed4D637E0e3F7686",
+        "topics": [
+          "0x8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e0",
+          "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "0x000000000000000000000000f748a2d0d604c2b72d4e45535ed748714746e154"
+        ],
+        "data": "0x",
+        "logIndex": 42,
+        "blockHash": "0x63624edc2afb659be047931fcfcdb594da6c9dab3b9ba364f284e005dc003793"
+      },
+      {
+        "transactionIndex": 55,
+        "blockNumber": 9581345,
+        "transactionHash": "0x316729991c2db7079aae8375074956167ee80b8b0c5c891bca4d2d3ab94098e1",
+        "address": "0x066bE1693D2ea7B8255AA6aeC433d11357F0C9c8",
+        "topics": [
+          "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+          "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "0x0000000000000000000000009e660aaf17e01162468bf686ed4d637e0e3f7686"
+        ],
+        "data": "0x0000000000000000000000000000000000000000000000056bc75e2d63100000",
+        "logIndex": 43,
+        "blockHash": "0x63624edc2afb659be047931fcfcdb594da6c9dab3b9ba364f284e005dc003793"
+      },
+      {
+        "transactionIndex": 55,
+        "blockNumber": 9581345,
+        "transactionHash": "0x316729991c2db7079aae8375074956167ee80b8b0c5c891bca4d2d3ab94098e1",
+        "address": "0x07db8443a8c85843F83eB971496F8b2206f54CD8",
+        "topics": [
+          "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+          "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "0x0000000000000000000000009e660aaf17e01162468bf686ed4d637e0e3f7686"
+        ],
+        "data": "0x0000000000000000000000000000000000000000000000056bc75e2d63100000",
+        "logIndex": 44,
+        "blockHash": "0x63624edc2afb659be047931fcfcdb594da6c9dab3b9ba364f284e005dc003793"
+      },
+      {
+        "transactionIndex": 55,
+        "blockNumber": 9581345,
+        "transactionHash": "0x316729991c2db7079aae8375074956167ee80b8b0c5c891bca4d2d3ab94098e1",
+        "address": "0x066bE1693D2ea7B8255AA6aeC433d11357F0C9c8",
+        "topics": [
+          "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+          "0x0000000000000000000000009e660aaf17e01162468bf686ed4d637e0e3f7686",
+          "0x000000000000000000000000f748a2d0d604c2b72d4e45535ed748714746e154"
+        ],
+        "data": "0x0000000000000000000000000000000000000000000000008ac7230489e80000",
+        "logIndex": 45,
+        "blockHash": "0x63624edc2afb659be047931fcfcdb594da6c9dab3b9ba364f284e005dc003793"
+      },
+      {
+        "transactionIndex": 55,
+        "blockNumber": 9581345,
+        "transactionHash": "0x316729991c2db7079aae8375074956167ee80b8b0c5c891bca4d2d3ab94098e1",
+        "address": "0x07db8443a8c85843F83eB971496F8b2206f54CD8",
+        "topics": [
+          "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+          "0x0000000000000000000000009e660aaf17e01162468bf686ed4d637e0e3f7686",
+          "0x000000000000000000000000f748a2d0d604c2b72d4e45535ed748714746e154"
+        ],
+        "data": "0x0000000000000000000000000000000000000000000000008ac7230489e80000",
+        "logIndex": 46,
+        "blockHash": "0x63624edc2afb659be047931fcfcdb594da6c9dab3b9ba364f284e005dc003793"
+      }
+    ],
+    "blockNumber": 9581345,
+    "cumulativeGasUsed": "10403839",
+    "status": 1,
+    "byzantium": true
+  },
+  "args": [
+    "0xF748A2D0D604C2b72d4E45535ed748714746E154",
+    "0xF748A2D0D604C2b72d4E45535ed748714746E154",
+    "Will the green car win the race?",
+    "500000000000000",
+    50,
+    10
+  ],
+  "numDeployments": 1,
+  "solcInputHash": "b8e82fc06734b84d40edff31a219a9a1",
+  "metadata": "{\"compiler\":{\"version\":\"0.8.20+commit.a1b79de6\"},\"language\":\"Solidity\",\"output\":{\"abi\":[{\"inputs\":[{\"internalType\":\"address\",\"name\":\"_liquidityProvider\",\"type\":\"address\"},{\"internalType\":\"address\",\"name\":\"_oracle\",\"type\":\"address\"},{\"internalType\":\"string\",\"name\":\"_question\",\"type\":\"string\"},{\"internalType\":\"uint256\",\"name\":\"_initialTokenValue\",\"type\":\"uint256\"},{\"internalType\":\"uint8\",\"name\":\"_initialYesProbability\",\"type\":\"uint8\"},{\"internalType\":\"uint8\",\"name\":\"_percentageToLock\",\"type\":\"uint8\"}],\"stateMutability\":\"payable\",\"type\":\"constructor\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"owner\",\"type\":\"address\"}],\"name\":\"OwnableInvalidOwner\",\"type\":\"error\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"account\",\"type\":\"address\"}],\"name\":\"OwnableUnauthorizedAccount\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"PredictionMarket__AmountMustBeGreaterThanZero\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"PredictionMarket__ETHTransferFailed\",\"type\":\"error\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"_tradingAmount\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"_allowance\",\"type\":\"uint256\"}],\"name\":\"PredictionMarket__InsufficientAllowance\",\"type\":\"error\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"_tradingAmount\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"_userBalance\",\"type\":\"uint256\"}],\"name\":\"PredictionMarket__InsufficientBalance\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"PredictionMarket__InsufficientLiquidity\",\"type\":\"error\"},{\"inputs\":[{\"internalType\":\"enum PredictionMarket.Outcome\",\"name\":\"_outcome\",\"type\":\"uint8\"},{\"internalType\":\"uint256\",\"name\":\"_amountToken\",\"type\":\"uint256\"}],\"name\":\"PredictionMarket__InsufficientTokenReserve\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"PredictionMarket__InsufficientWinningTokens\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"PredictionMarket__InvalidPercentageToLock\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"PredictionMarket__InvalidProbability\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"PredictionMarket__MustProvideETHForInitialLiquidity\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"PredictionMarket__MustSendExactETHAmount\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"PredictionMarket__OnlyOracleCanReport\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"PredictionMarket__OwnerCannotCall\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"PredictionMarket__PredictionAlreadyReported\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"PredictionMarket__PredictionNotReported\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"PredictionMarket__TokenTransferFailed\",\"type\":\"error\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"address\",\"name\":\"provider\",\"type\":\"address\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"ethAmount\",\"type\":\"uint256\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"tokensAmount\",\"type\":\"uint256\"}],\"name\":\"LiquidityAdded\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"address\",\"name\":\"provider\",\"type\":\"address\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"ethAmount\",\"type\":\"uint256\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"tokensAmount\",\"type\":\"uint256\"}],\"name\":\"LiquidityRemoved\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"address\",\"name\":\"oracle\",\"type\":\"address\"},{\"indexed\":false,\"internalType\":\"enum PredictionMarket.Outcome\",\"name\":\"winningOutcome\",\"type\":\"uint8\"},{\"indexed\":false,\"internalType\":\"address\",\"name\":\"winningToken\",\"type\":\"address\"}],\"name\":\"MarketReported\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"address\",\"name\":\"resolver\",\"type\":\"address\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"totalEthToSend\",\"type\":\"uint256\"}],\"name\":\"MarketResolved\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"address\",\"name\":\"previousOwner\",\"type\":\"address\"},{\"indexed\":true,\"internalType\":\"address\",\"name\":\"newOwner\",\"type\":\"address\"}],\"name\":\"OwnershipTransferred\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"address\",\"name\":\"buyer\",\"type\":\"address\"},{\"indexed\":false,\"internalType\":\"enum PredictionMarket.Outcome\",\"name\":\"outcome\",\"type\":\"uint8\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"amount\",\"type\":\"uint256\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"ethAmount\",\"type\":\"uint256\"}],\"name\":\"TokensPurchased\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"address\",\"name\":\"seller\",\"type\":\"address\"},{\"indexed\":false,\"internalType\":\"enum PredictionMarket.Outcome\",\"name\":\"outcome\",\"type\":\"uint8\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"amount\",\"type\":\"uint256\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"ethAmount\",\"type\":\"uint256\"}],\"name\":\"TokensSold\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"address\",\"name\":\"redeemer\",\"type\":\"address\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"amount\",\"type\":\"uint256\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"ethAmount\",\"type\":\"uint256\"}],\"name\":\"WinningTokensRedeemed\",\"type\":\"event\"},{\"inputs\":[],\"name\":\"addLiquidity\",\"outputs\":[],\"stateMutability\":\"payable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"enum PredictionMarket.Outcome\",\"name\":\"_outcome\",\"type\":\"uint8\"},{\"internalType\":\"uint256\",\"name\":\"_amountTokenToBuy\",\"type\":\"uint256\"}],\"name\":\"buyTokensWithETH\",\"outputs\":[],\"stateMutability\":\"payable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"enum PredictionMarket.Outcome\",\"name\":\"_outcome\",\"type\":\"uint8\"},{\"internalType\":\"uint256\",\"name\":\"_tradingAmount\",\"type\":\"uint256\"}],\"name\":\"getBuyPriceInEth\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"getPrediction\",\"outputs\":[{\"internalType\":\"string\",\"name\":\"question\",\"type\":\"string\"},{\"internalType\":\"string\",\"name\":\"outcome1\",\"type\":\"string\"},{\"internalType\":\"string\",\"name\":\"outcome2\",\"type\":\"string\"},{\"internalType\":\"address\",\"name\":\"oracle\",\"type\":\"address\"},{\"internalType\":\"uint256\",\"name\":\"initialTokenValue\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"yesTokenReserve\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"noTokenReserve\",\"type\":\"uint256\"},{\"internalType\":\"bool\",\"name\":\"isReported\",\"type\":\"bool\"},{\"internalType\":\"address\",\"name\":\"yesToken\",\"type\":\"address\"},{\"internalType\":\"address\",\"name\":\"noToken\",\"type\":\"address\"},{\"internalType\":\"address\",\"name\":\"winningToken\",\"type\":\"address\"},{\"internalType\":\"uint256\",\"name\":\"ethCollateral\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"lpTradingRevenue\",\"type\":\"uint256\"},{\"internalType\":\"address\",\"name\":\"predictionMarketOwner\",\"type\":\"address\"},{\"internalType\":\"uint256\",\"name\":\"initialProbability\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"percentageLocked\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"enum PredictionMarket.Outcome\",\"name\":\"_outcome\",\"type\":\"uint8\"},{\"internalType\":\"uint256\",\"name\":\"_tradingAmount\",\"type\":\"uint256\"}],\"name\":\"getSellPriceInEth\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"i_initialTokenValue\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"i_initialYesProbability\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"i_noToken\",\"outputs\":[{\"internalType\":\"contract PredictionMarketToken\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"i_oracle\",\"outputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"i_percentageLocked\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"i_yesToken\",\"outputs\":[{\"internalType\":\"contract PredictionMarketToken\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"owner\",\"outputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"_amount\",\"type\":\"uint256\"}],\"name\":\"redeemWinningTokens\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"_ethToWithdraw\",\"type\":\"uint256\"}],\"name\":\"removeLiquidity\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"renounceOwnership\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"enum PredictionMarket.Outcome\",\"name\":\"_winningOutcome\",\"type\":\"uint8\"}],\"name\":\"report\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"resolveMarketAndWithdraw\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"ethRedeemed\",\"type\":\"uint256\"}],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"s_ethCollateral\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"s_isReported\",\"outputs\":[{\"internalType\":\"bool\",\"name\":\"\",\"type\":\"bool\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"s_lpTradingRevenue\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"s_question\",\"outputs\":[{\"internalType\":\"string\",\"name\":\"\",\"type\":\"string\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"s_winningToken\",\"outputs\":[{\"internalType\":\"contract PredictionMarketToken\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"enum PredictionMarket.Outcome\",\"name\":\"_outcome\",\"type\":\"uint8\"},{\"internalType\":\"uint256\",\"name\":\"_tradingAmount\",\"type\":\"uint256\"}],\"name\":\"sellTokensForEth\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"newOwner\",\"type\":\"address\"}],\"name\":\"transferOwnership\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"}],\"devdoc\":{\"errors\":{\"OwnableInvalidOwner(address)\":[{\"details\":\"The owner is not a valid owner account. (eg. `address(0)`)\"}],\"OwnableUnauthorizedAccount(address)\":[{\"details\":\"The caller account is not authorized to perform an operation.\"}]},\"kind\":\"dev\",\"methods\":{\"addLiquidity()\":{\"details\":\"Only the owner can add liquidity and only if the prediction is not reported\"},\"buyTokensWithETH(uint8,uint256)\":{\"params\":{\"_amountTokenToBuy\":\"Amount of tokens to purchase\",\"_outcome\":\"The possible outcome (YES or NO) to buy tokens for\"}},\"getBuyPriceInEth(uint8,uint256)\":{\"params\":{\"_outcome\":\"The possible outcome (YES or NO) to buy tokens for\",\"_tradingAmount\":\"The amount of tokens to buy\"},\"returns\":{\"_0\":\"The total ETH price\"}},\"getSellPriceInEth(uint8,uint256)\":{\"params\":{\"_outcome\":\"The possible outcome (YES or NO) to sell tokens for\",\"_tradingAmount\":\"The amount of tokens to sell\"},\"returns\":{\"_0\":\"The total ETH price\"}},\"owner()\":{\"details\":\"Returns the address of the current owner.\"},\"redeemWinningTokens(uint256)\":{\"details\":\"Only if the prediction is resolved\",\"params\":{\"_amount\":\"The amount of winning tokens to redeem\"}},\"removeLiquidity(uint256)\":{\"details\":\"Only the owner can remove liquidity and only if the prediction is not reported\",\"params\":{\"_ethToWithdraw\":\"Amount of ETH to withdraw from liquidity pool\"}},\"renounceOwnership()\":{\"details\":\"Leaves the contract without owner. It will not be possible to call `onlyOwner` functions. Can only be called by the current owner. NOTE: Renouncing ownership will leave the contract without an owner, thereby disabling any functionality that is only available to the owner.\"},\"report(uint8)\":{\"details\":\"Only the oracle can report the winning outcome and only if the prediction is not reported\",\"params\":{\"_winningOutcome\":\"The winning outcome (YES or NO)\"}},\"resolveMarketAndWithdraw()\":{\"details\":\"Only callable by the owner and only if the prediction is resolved\",\"returns\":{\"ethRedeemed\":\"The amount of ETH redeemed\"}},\"sellTokensForEth(uint8,uint256)\":{\"params\":{\"_outcome\":\"The possible outcome (YES or NO) to sell tokens for\",\"_tradingAmount\":\"The amount of tokens to sell\"}},\"transferOwnership(address)\":{\"details\":\"Transfers ownership of the contract to a new account (`newOwner`). Can only be called by the current owner.\"}},\"version\":1},\"userdoc\":{\"errors\":{\"PredictionMarket__MustProvideETHForInitialLiquidity()\":[{\"notice\":\"Errors //////\"}]},\"events\":{\"TokensPurchased(address,uint8,uint256,uint256)\":{\"notice\":\"Events //////\"}},\"kind\":\"user\",\"methods\":{\"addLiquidity()\":{\"notice\":\"Add liquidity to the prediction market and mint tokens\"},\"buyTokensWithETH(uint8,uint256)\":{\"notice\":\"Buy prediction outcome tokens with ETH, need to call priceInETH function first to get right amount of tokens to buy\"},\"getBuyPriceInEth(uint8,uint256)\":{\"notice\":\"Calculate the total ETH price for buying tokens\"},\"getPrediction()\":{\"notice\":\"Get the prediction details\"},\"getSellPriceInEth(uint8,uint256)\":{\"notice\":\"Calculate the total ETH price for selling tokens\"},\"i_oracle()\":{\"notice\":\"Checkpoint 2 ///\"},\"i_yesToken()\":{\"notice\":\"Checkpoint 3 ///\"},\"redeemWinningTokens(uint256)\":{\"notice\":\"Redeem winning tokens for ETH after prediction is resolved, winning tokens are burned and user receives ETH\"},\"removeLiquidity(uint256)\":{\"notice\":\"Remove liquidity from the prediction market and burn respective tokens, if you remove liquidity before prediction ends you got no share of lpReserve\"},\"report(uint8)\":{\"notice\":\"Report the winning outcome for the prediction\"},\"resolveMarketAndWithdraw()\":{\"notice\":\"Owner of contract can redeem winning tokens held by the contract after prediction is resolved and get ETH from the contract including LP revenue and collateral back\"},\"s_isReported()\":{\"notice\":\"Checkpoint 5 ///\"},\"sellTokensForEth(uint8,uint256)\":{\"notice\":\"Sell prediction outcome tokens for ETH, need to call priceInETH function first to get right amount of tokens to buy\"}},\"version\":1}},\"settings\":{\"compilationTarget\":{\"contracts/PredictionMarket.sol\":\"PredictionMarket\"},\"evmVersion\":\"paris\",\"libraries\":{},\"metadata\":{\"bytecodeHash\":\"ipfs\",\"useLiteralContent\":true},\"optimizer\":{\"enabled\":true,\"runs\":200},\"remappings\":[],\"viaIR\":true},\"sources\":{\"@openzeppelin/contracts/access/Ownable.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\n// OpenZeppelin Contracts (last updated v5.0.0) (access/Ownable.sol)\\n\\npragma solidity ^0.8.20;\\n\\nimport {Context} from \\\"../utils/Context.sol\\\";\\n\\n/**\\n * @dev Contract module which provides a basic access control mechanism, where\\n * there is an account (an owner) that can be granted exclusive access to\\n * specific functions.\\n *\\n * The initial owner is set to the address provided by the deployer. This can\\n * later be changed with {transferOwnership}.\\n *\\n * This module is used through inheritance. It will make available the modifier\\n * `onlyOwner`, which can be applied to your functions to restrict their use to\\n * the owner.\\n */\\nabstract contract Ownable is Context {\\n    address private _owner;\\n\\n    /**\\n     * @dev The caller account is not authorized to perform an operation.\\n     */\\n    error OwnableUnauthorizedAccount(address account);\\n\\n    /**\\n     * @dev The owner is not a valid owner account. (eg. `address(0)`)\\n     */\\n    error OwnableInvalidOwner(address owner);\\n\\n    event OwnershipTransferred(address indexed previousOwner, address indexed newOwner);\\n\\n    /**\\n     * @dev Initializes the contract setting the address provided by the deployer as the initial owner.\\n     */\\n    constructor(address initialOwner) {\\n        if (initialOwner == address(0)) {\\n            revert OwnableInvalidOwner(address(0));\\n        }\\n        _transferOwnership(initialOwner);\\n    }\\n\\n    /**\\n     * @dev Throws if called by any account other than the owner.\\n     */\\n    modifier onlyOwner() {\\n        _checkOwner();\\n        _;\\n    }\\n\\n    /**\\n     * @dev Returns the address of the current owner.\\n     */\\n    function owner() public view virtual returns (address) {\\n        return _owner;\\n    }\\n\\n    /**\\n     * @dev Throws if the sender is not the owner.\\n     */\\n    function _checkOwner() internal view virtual {\\n        if (owner() != _msgSender()) {\\n            revert OwnableUnauthorizedAccount(_msgSender());\\n        }\\n    }\\n\\n    /**\\n     * @dev Leaves the contract without owner. It will not be possible to call\\n     * `onlyOwner` functions. Can only be called by the current owner.\\n     *\\n     * NOTE: Renouncing ownership will leave the contract without an owner,\\n     * thereby disabling any functionality that is only available to the owner.\\n     */\\n    function renounceOwnership() public virtual onlyOwner {\\n        _transferOwnership(address(0));\\n    }\\n\\n    /**\\n     * @dev Transfers ownership of the contract to a new account (`newOwner`).\\n     * Can only be called by the current owner.\\n     */\\n    function transferOwnership(address newOwner) public virtual onlyOwner {\\n        if (newOwner == address(0)) {\\n            revert OwnableInvalidOwner(address(0));\\n        }\\n        _transferOwnership(newOwner);\\n    }\\n\\n    /**\\n     * @dev Transfers ownership of the contract to a new account (`newOwner`).\\n     * Internal function without access restriction.\\n     */\\n    function _transferOwnership(address newOwner) internal virtual {\\n        address oldOwner = _owner;\\n        _owner = newOwner;\\n        emit OwnershipTransferred(oldOwner, newOwner);\\n    }\\n}\\n\",\"keccak256\":\"0xff6d0bb2e285473e5311d9d3caacb525ae3538a80758c10649a4d61029b017bb\",\"license\":\"MIT\"},\"@openzeppelin/contracts/interfaces/draft-IERC6093.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\n// OpenZeppelin Contracts (last updated v5.0.0) (interfaces/draft-IERC6093.sol)\\npragma solidity ^0.8.20;\\n\\n/**\\n * @dev Standard ERC20 Errors\\n * Interface of the https://eips.ethereum.org/EIPS/eip-6093[ERC-6093] custom errors for ERC20 tokens.\\n */\\ninterface IERC20Errors {\\n    /**\\n     * @dev Indicates an error related to the current `balance` of a `sender`. Used in transfers.\\n     * @param sender Address whose tokens are being transferred.\\n     * @param balance Current balance for the interacting account.\\n     * @param needed Minimum amount required to perform a transfer.\\n     */\\n    error ERC20InsufficientBalance(address sender, uint256 balance, uint256 needed);\\n\\n    /**\\n     * @dev Indicates a failure with the token `sender`. Used in transfers.\\n     * @param sender Address whose tokens are being transferred.\\n     */\\n    error ERC20InvalidSender(address sender);\\n\\n    /**\\n     * @dev Indicates a failure with the token `receiver`. Used in transfers.\\n     * @param receiver Address to which tokens are being transferred.\\n     */\\n    error ERC20InvalidReceiver(address receiver);\\n\\n    /**\\n     * @dev Indicates a failure with the `spender`\\u2019s `allowance`. Used in transfers.\\n     * @param spender Address that may be allowed to operate on tokens without being their owner.\\n     * @param allowance Amount of tokens a `spender` is allowed to operate with.\\n     * @param needed Minimum amount required to perform a transfer.\\n     */\\n    error ERC20InsufficientAllowance(address spender, uint256 allowance, uint256 needed);\\n\\n    /**\\n     * @dev Indicates a failure with the `approver` of a token to be approved. Used in approvals.\\n     * @param approver Address initiating an approval operation.\\n     */\\n    error ERC20InvalidApprover(address approver);\\n\\n    /**\\n     * @dev Indicates a failure with the `spender` to be approved. Used in approvals.\\n     * @param spender Address that may be allowed to operate on tokens without being their owner.\\n     */\\n    error ERC20InvalidSpender(address spender);\\n}\\n\\n/**\\n * @dev Standard ERC721 Errors\\n * Interface of the https://eips.ethereum.org/EIPS/eip-6093[ERC-6093] custom errors for ERC721 tokens.\\n */\\ninterface IERC721Errors {\\n    /**\\n     * @dev Indicates that an address can't be an owner. For example, `address(0)` is a forbidden owner in EIP-20.\\n     * Used in balance queries.\\n     * @param owner Address of the current owner of a token.\\n     */\\n    error ERC721InvalidOwner(address owner);\\n\\n    /**\\n     * @dev Indicates a `tokenId` whose `owner` is the zero address.\\n     * @param tokenId Identifier number of a token.\\n     */\\n    error ERC721NonexistentToken(uint256 tokenId);\\n\\n    /**\\n     * @dev Indicates an error related to the ownership over a particular token. Used in transfers.\\n     * @param sender Address whose tokens are being transferred.\\n     * @param tokenId Identifier number of a token.\\n     * @param owner Address of the current owner of a token.\\n     */\\n    error ERC721IncorrectOwner(address sender, uint256 tokenId, address owner);\\n\\n    /**\\n     * @dev Indicates a failure with the token `sender`. Used in transfers.\\n     * @param sender Address whose tokens are being transferred.\\n     */\\n    error ERC721InvalidSender(address sender);\\n\\n    /**\\n     * @dev Indicates a failure with the token `receiver`. Used in transfers.\\n     * @param receiver Address to which tokens are being transferred.\\n     */\\n    error ERC721InvalidReceiver(address receiver);\\n\\n    /**\\n     * @dev Indicates a failure with the `operator`\\u2019s approval. Used in transfers.\\n     * @param operator Address that may be allowed to operate on tokens without being their owner.\\n     * @param tokenId Identifier number of a token.\\n     */\\n    error ERC721InsufficientApproval(address operator, uint256 tokenId);\\n\\n    /**\\n     * @dev Indicates a failure with the `approver` of a token to be approved. Used in approvals.\\n     * @param approver Address initiating an approval operation.\\n     */\\n    error ERC721InvalidApprover(address approver);\\n\\n    /**\\n     * @dev Indicates a failure with the `operator` to be approved. Used in approvals.\\n     * @param operator Address that may be allowed to operate on tokens without being their owner.\\n     */\\n    error ERC721InvalidOperator(address operator);\\n}\\n\\n/**\\n * @dev Standard ERC1155 Errors\\n * Interface of the https://eips.ethereum.org/EIPS/eip-6093[ERC-6093] custom errors for ERC1155 tokens.\\n */\\ninterface IERC1155Errors {\\n    /**\\n     * @dev Indicates an error related to the current `balance` of a `sender`. Used in transfers.\\n     * @param sender Address whose tokens are being transferred.\\n     * @param balance Current balance for the interacting account.\\n     * @param needed Minimum amount required to perform a transfer.\\n     * @param tokenId Identifier number of a token.\\n     */\\n    error ERC1155InsufficientBalance(address sender, uint256 balance, uint256 needed, uint256 tokenId);\\n\\n    /**\\n     * @dev Indicates a failure with the token `sender`. Used in transfers.\\n     * @param sender Address whose tokens are being transferred.\\n     */\\n    error ERC1155InvalidSender(address sender);\\n\\n    /**\\n     * @dev Indicates a failure with the token `receiver`. Used in transfers.\\n     * @param receiver Address to which tokens are being transferred.\\n     */\\n    error ERC1155InvalidReceiver(address receiver);\\n\\n    /**\\n     * @dev Indicates a failure with the `operator`\\u2019s approval. Used in transfers.\\n     * @param operator Address that may be allowed to operate on tokens without being their owner.\\n     * @param owner Address of the current owner of a token.\\n     */\\n    error ERC1155MissingApprovalForAll(address operator, address owner);\\n\\n    /**\\n     * @dev Indicates a failure with the `approver` of a token to be approved. Used in approvals.\\n     * @param approver Address initiating an approval operation.\\n     */\\n    error ERC1155InvalidApprover(address approver);\\n\\n    /**\\n     * @dev Indicates a failure with the `operator` to be approved. Used in approvals.\\n     * @param operator Address that may be allowed to operate on tokens without being their owner.\\n     */\\n    error ERC1155InvalidOperator(address operator);\\n\\n    /**\\n     * @dev Indicates an array length mismatch between ids and values in a safeBatchTransferFrom operation.\\n     * Used in batch transfers.\\n     * @param idsLength Length of the array of token identifiers\\n     * @param valuesLength Length of the array of token amounts\\n     */\\n    error ERC1155InvalidArrayLength(uint256 idsLength, uint256 valuesLength);\\n}\\n\",\"keccak256\":\"0x60c65f701957fdd6faea1acb0bb45825791d473693ed9ecb34726fdfaa849dd7\",\"license\":\"MIT\"},\"@openzeppelin/contracts/token/ERC20/ERC20.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\n// OpenZeppelin Contracts (last updated v5.0.0) (token/ERC20/ERC20.sol)\\n\\npragma solidity ^0.8.20;\\n\\nimport {IERC20} from \\\"./IERC20.sol\\\";\\nimport {IERC20Metadata} from \\\"./extensions/IERC20Metadata.sol\\\";\\nimport {Context} from \\\"../../utils/Context.sol\\\";\\nimport {IERC20Errors} from \\\"../../interfaces/draft-IERC6093.sol\\\";\\n\\n/**\\n * @dev Implementation of the {IERC20} interface.\\n *\\n * This implementation is agnostic to the way tokens are created. This means\\n * that a supply mechanism has to be added in a derived contract using {_mint}.\\n *\\n * TIP: For a detailed writeup see our guide\\n * https://forum.openzeppelin.com/t/how-to-implement-erc20-supply-mechanisms/226[How\\n * to implement supply mechanisms].\\n *\\n * The default value of {decimals} is 18. To change this, you should override\\n * this function so it returns a different value.\\n *\\n * We have followed general OpenZeppelin Contracts guidelines: functions revert\\n * instead returning `false` on failure. This behavior is nonetheless\\n * conventional and does not conflict with the expectations of ERC20\\n * applications.\\n *\\n * Additionally, an {Approval} event is emitted on calls to {transferFrom}.\\n * This allows applications to reconstruct the allowance for all accounts just\\n * by listening to said events. Other implementations of the EIP may not emit\\n * these events, as it isn't required by the specification.\\n */\\nabstract contract ERC20 is Context, IERC20, IERC20Metadata, IERC20Errors {\\n    mapping(address account => uint256) private _balances;\\n\\n    mapping(address account => mapping(address spender => uint256)) private _allowances;\\n\\n    uint256 private _totalSupply;\\n\\n    string private _name;\\n    string private _symbol;\\n\\n    /**\\n     * @dev Sets the values for {name} and {symbol}.\\n     *\\n     * All two of these values are immutable: they can only be set once during\\n     * construction.\\n     */\\n    constructor(string memory name_, string memory symbol_) {\\n        _name = name_;\\n        _symbol = symbol_;\\n    }\\n\\n    /**\\n     * @dev Returns the name of the token.\\n     */\\n    function name() public view virtual returns (string memory) {\\n        return _name;\\n    }\\n\\n    /**\\n     * @dev Returns the symbol of the token, usually a shorter version of the\\n     * name.\\n     */\\n    function symbol() public view virtual returns (string memory) {\\n        return _symbol;\\n    }\\n\\n    /**\\n     * @dev Returns the number of decimals used to get its user representation.\\n     * For example, if `decimals` equals `2`, a balance of `505` tokens should\\n     * be displayed to a user as `5.05` (`505 / 10 ** 2`).\\n     *\\n     * Tokens usually opt for a value of 18, imitating the relationship between\\n     * Ether and Wei. This is the default value returned by this function, unless\\n     * it's overridden.\\n     *\\n     * NOTE: This information is only used for _display_ purposes: it in\\n     * no way affects any of the arithmetic of the contract, including\\n     * {IERC20-balanceOf} and {IERC20-transfer}.\\n     */\\n    function decimals() public view virtual returns (uint8) {\\n        return 18;\\n    }\\n\\n    /**\\n     * @dev See {IERC20-totalSupply}.\\n     */\\n    function totalSupply() public view virtual returns (uint256) {\\n        return _totalSupply;\\n    }\\n\\n    /**\\n     * @dev See {IERC20-balanceOf}.\\n     */\\n    function balanceOf(address account) public view virtual returns (uint256) {\\n        return _balances[account];\\n    }\\n\\n    /**\\n     * @dev See {IERC20-transfer}.\\n     *\\n     * Requirements:\\n     *\\n     * - `to` cannot be the zero address.\\n     * - the caller must have a balance of at least `value`.\\n     */\\n    function transfer(address to, uint256 value) public virtual returns (bool) {\\n        address owner = _msgSender();\\n        _transfer(owner, to, value);\\n        return true;\\n    }\\n\\n    /**\\n     * @dev See {IERC20-allowance}.\\n     */\\n    function allowance(address owner, address spender) public view virtual returns (uint256) {\\n        return _allowances[owner][spender];\\n    }\\n\\n    /**\\n     * @dev See {IERC20-approve}.\\n     *\\n     * NOTE: If `value` is the maximum `uint256`, the allowance is not updated on\\n     * `transferFrom`. This is semantically equivalent to an infinite approval.\\n     *\\n     * Requirements:\\n     *\\n     * - `spender` cannot be the zero address.\\n     */\\n    function approve(address spender, uint256 value) public virtual returns (bool) {\\n        address owner = _msgSender();\\n        _approve(owner, spender, value);\\n        return true;\\n    }\\n\\n    /**\\n     * @dev See {IERC20-transferFrom}.\\n     *\\n     * Emits an {Approval} event indicating the updated allowance. This is not\\n     * required by the EIP. See the note at the beginning of {ERC20}.\\n     *\\n     * NOTE: Does not update the allowance if the current allowance\\n     * is the maximum `uint256`.\\n     *\\n     * Requirements:\\n     *\\n     * - `from` and `to` cannot be the zero address.\\n     * - `from` must have a balance of at least `value`.\\n     * - the caller must have allowance for ``from``'s tokens of at least\\n     * `value`.\\n     */\\n    function transferFrom(address from, address to, uint256 value) public virtual returns (bool) {\\n        address spender = _msgSender();\\n        _spendAllowance(from, spender, value);\\n        _transfer(from, to, value);\\n        return true;\\n    }\\n\\n    /**\\n     * @dev Moves a `value` amount of tokens from `from` to `to`.\\n     *\\n     * This internal function is equivalent to {transfer}, and can be used to\\n     * e.g. implement automatic token fees, slashing mechanisms, etc.\\n     *\\n     * Emits a {Transfer} event.\\n     *\\n     * NOTE: This function is not virtual, {_update} should be overridden instead.\\n     */\\n    function _transfer(address from, address to, uint256 value) internal {\\n        if (from == address(0)) {\\n            revert ERC20InvalidSender(address(0));\\n        }\\n        if (to == address(0)) {\\n            revert ERC20InvalidReceiver(address(0));\\n        }\\n        _update(from, to, value);\\n    }\\n\\n    /**\\n     * @dev Transfers a `value` amount of tokens from `from` to `to`, or alternatively mints (or burns) if `from`\\n     * (or `to`) is the zero address. All customizations to transfers, mints, and burns should be done by overriding\\n     * this function.\\n     *\\n     * Emits a {Transfer} event.\\n     */\\n    function _update(address from, address to, uint256 value) internal virtual {\\n        if (from == address(0)) {\\n            // Overflow check required: The rest of the code assumes that totalSupply never overflows\\n            _totalSupply += value;\\n        } else {\\n            uint256 fromBalance = _balances[from];\\n            if (fromBalance < value) {\\n                revert ERC20InsufficientBalance(from, fromBalance, value);\\n            }\\n            unchecked {\\n                // Overflow not possible: value <= fromBalance <= totalSupply.\\n                _balances[from] = fromBalance - value;\\n            }\\n        }\\n\\n        if (to == address(0)) {\\n            unchecked {\\n                // Overflow not possible: value <= totalSupply or value <= fromBalance <= totalSupply.\\n                _totalSupply -= value;\\n            }\\n        } else {\\n            unchecked {\\n                // Overflow not possible: balance + value is at most totalSupply, which we know fits into a uint256.\\n                _balances[to] += value;\\n            }\\n        }\\n\\n        emit Transfer(from, to, value);\\n    }\\n\\n    /**\\n     * @dev Creates a `value` amount of tokens and assigns them to `account`, by transferring it from address(0).\\n     * Relies on the `_update` mechanism\\n     *\\n     * Emits a {Transfer} event with `from` set to the zero address.\\n     *\\n     * NOTE: This function is not virtual, {_update} should be overridden instead.\\n     */\\n    function _mint(address account, uint256 value) internal {\\n        if (account == address(0)) {\\n            revert ERC20InvalidReceiver(address(0));\\n        }\\n        _update(address(0), account, value);\\n    }\\n\\n    /**\\n     * @dev Destroys a `value` amount of tokens from `account`, lowering the total supply.\\n     * Relies on the `_update` mechanism.\\n     *\\n     * Emits a {Transfer} event with `to` set to the zero address.\\n     *\\n     * NOTE: This function is not virtual, {_update} should be overridden instead\\n     */\\n    function _burn(address account, uint256 value) internal {\\n        if (account == address(0)) {\\n            revert ERC20InvalidSender(address(0));\\n        }\\n        _update(account, address(0), value);\\n    }\\n\\n    /**\\n     * @dev Sets `value` as the allowance of `spender` over the `owner` s tokens.\\n     *\\n     * This internal function is equivalent to `approve`, and can be used to\\n     * e.g. set automatic allowances for certain subsystems, etc.\\n     *\\n     * Emits an {Approval} event.\\n     *\\n     * Requirements:\\n     *\\n     * - `owner` cannot be the zero address.\\n     * - `spender` cannot be the zero address.\\n     *\\n     * Overrides to this logic should be done to the variant with an additional `bool emitEvent` argument.\\n     */\\n    function _approve(address owner, address spender, uint256 value) internal {\\n        _approve(owner, spender, value, true);\\n    }\\n\\n    /**\\n     * @dev Variant of {_approve} with an optional flag to enable or disable the {Approval} event.\\n     *\\n     * By default (when calling {_approve}) the flag is set to true. On the other hand, approval changes made by\\n     * `_spendAllowance` during the `transferFrom` operation set the flag to false. This saves gas by not emitting any\\n     * `Approval` event during `transferFrom` operations.\\n     *\\n     * Anyone who wishes to continue emitting `Approval` events on the`transferFrom` operation can force the flag to\\n     * true using the following override:\\n     * ```\\n     * function _approve(address owner, address spender, uint256 value, bool) internal virtual override {\\n     *     super._approve(owner, spender, value, true);\\n     * }\\n     * ```\\n     *\\n     * Requirements are the same as {_approve}.\\n     */\\n    function _approve(address owner, address spender, uint256 value, bool emitEvent) internal virtual {\\n        if (owner == address(0)) {\\n            revert ERC20InvalidApprover(address(0));\\n        }\\n        if (spender == address(0)) {\\n            revert ERC20InvalidSpender(address(0));\\n        }\\n        _allowances[owner][spender] = value;\\n        if (emitEvent) {\\n            emit Approval(owner, spender, value);\\n        }\\n    }\\n\\n    /**\\n     * @dev Updates `owner` s allowance for `spender` based on spent `value`.\\n     *\\n     * Does not update the allowance value in case of infinite allowance.\\n     * Revert if not enough allowance is available.\\n     *\\n     * Does not emit an {Approval} event.\\n     */\\n    function _spendAllowance(address owner, address spender, uint256 value) internal virtual {\\n        uint256 currentAllowance = allowance(owner, spender);\\n        if (currentAllowance != type(uint256).max) {\\n            if (currentAllowance < value) {\\n                revert ERC20InsufficientAllowance(spender, currentAllowance, value);\\n            }\\n            unchecked {\\n                _approve(owner, spender, currentAllowance - value, false);\\n            }\\n        }\\n    }\\n}\\n\",\"keccak256\":\"0xc3e1fa9d1987f8d349dfb4d6fe93bf2ca014b52ba335cfac30bfe71e357e6f80\",\"license\":\"MIT\"},\"@openzeppelin/contracts/token/ERC20/IERC20.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\n// OpenZeppelin Contracts (last updated v5.0.0) (token/ERC20/IERC20.sol)\\n\\npragma solidity ^0.8.20;\\n\\n/**\\n * @dev Interface of the ERC20 standard as defined in the EIP.\\n */\\ninterface IERC20 {\\n    /**\\n     * @dev Emitted when `value` tokens are moved from one account (`from`) to\\n     * another (`to`).\\n     *\\n     * Note that `value` may be zero.\\n     */\\n    event Transfer(address indexed from, address indexed to, uint256 value);\\n\\n    /**\\n     * @dev Emitted when the allowance of a `spender` for an `owner` is set by\\n     * a call to {approve}. `value` is the new allowance.\\n     */\\n    event Approval(address indexed owner, address indexed spender, uint256 value);\\n\\n    /**\\n     * @dev Returns the value of tokens in existence.\\n     */\\n    function totalSupply() external view returns (uint256);\\n\\n    /**\\n     * @dev Returns the value of tokens owned by `account`.\\n     */\\n    function balanceOf(address account) external view returns (uint256);\\n\\n    /**\\n     * @dev Moves a `value` amount of tokens from the caller's account to `to`.\\n     *\\n     * Returns a boolean value indicating whether the operation succeeded.\\n     *\\n     * Emits a {Transfer} event.\\n     */\\n    function transfer(address to, uint256 value) external returns (bool);\\n\\n    /**\\n     * @dev Returns the remaining number of tokens that `spender` will be\\n     * allowed to spend on behalf of `owner` through {transferFrom}. This is\\n     * zero by default.\\n     *\\n     * This value changes when {approve} or {transferFrom} are called.\\n     */\\n    function allowance(address owner, address spender) external view returns (uint256);\\n\\n    /**\\n     * @dev Sets a `value` amount of tokens as the allowance of `spender` over the\\n     * caller's tokens.\\n     *\\n     * Returns a boolean value indicating whether the operation succeeded.\\n     *\\n     * IMPORTANT: Beware that changing an allowance with this method brings the risk\\n     * that someone may use both the old and the new allowance by unfortunate\\n     * transaction ordering. One possible solution to mitigate this race\\n     * condition is to first reduce the spender's allowance to 0 and set the\\n     * desired value afterwards:\\n     * https://github.com/ethereum/EIPs/issues/20#issuecomment-263524729\\n     *\\n     * Emits an {Approval} event.\\n     */\\n    function approve(address spender, uint256 value) external returns (bool);\\n\\n    /**\\n     * @dev Moves a `value` amount of tokens from `from` to `to` using the\\n     * allowance mechanism. `value` is then deducted from the caller's\\n     * allowance.\\n     *\\n     * Returns a boolean value indicating whether the operation succeeded.\\n     *\\n     * Emits a {Transfer} event.\\n     */\\n    function transferFrom(address from, address to, uint256 value) external returns (bool);\\n}\\n\",\"keccak256\":\"0xc6a8ff0ea489379b61faa647490411b80102578440ab9d84e9a957cc12164e70\",\"license\":\"MIT\"},\"@openzeppelin/contracts/token/ERC20/extensions/IERC20Metadata.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\n// OpenZeppelin Contracts (last updated v5.0.0) (token/ERC20/extensions/IERC20Metadata.sol)\\n\\npragma solidity ^0.8.20;\\n\\nimport {IERC20} from \\\"../IERC20.sol\\\";\\n\\n/**\\n * @dev Interface for the optional metadata functions from the ERC20 standard.\\n */\\ninterface IERC20Metadata is IERC20 {\\n    /**\\n     * @dev Returns the name of the token.\\n     */\\n    function name() external view returns (string memory);\\n\\n    /**\\n     * @dev Returns the symbol of the token.\\n     */\\n    function symbol() external view returns (string memory);\\n\\n    /**\\n     * @dev Returns the decimals places of the token.\\n     */\\n    function decimals() external view returns (uint8);\\n}\\n\",\"keccak256\":\"0xaa761817f6cd7892fcf158b3c776b34551cde36f48ff9703d53898bc45a94ea2\",\"license\":\"MIT\"},\"@openzeppelin/contracts/utils/Context.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\n// OpenZeppelin Contracts (last updated v5.0.1) (utils/Context.sol)\\n\\npragma solidity ^0.8.20;\\n\\n/**\\n * @dev Provides information about the current execution context, including the\\n * sender of the transaction and its data. While these are generally available\\n * via msg.sender and msg.data, they should not be accessed in such a direct\\n * manner, since when dealing with meta-transactions the account sending and\\n * paying for execution may not be the actual sender (as far as an application\\n * is concerned).\\n *\\n * This contract is only required for intermediate, library-like contracts.\\n */\\nabstract contract Context {\\n    function _msgSender() internal view virtual returns (address) {\\n        return msg.sender;\\n    }\\n\\n    function _msgData() internal view virtual returns (bytes calldata) {\\n        return msg.data;\\n    }\\n\\n    function _contextSuffixLength() internal view virtual returns (uint256) {\\n        return 0;\\n    }\\n}\\n\",\"keccak256\":\"0x493033a8d1b176a037b2cc6a04dad01a5c157722049bbecf632ca876224dd4b2\",\"license\":\"MIT\"},\"contracts/PredictionMarket.sol\":{\"content\":\"//SPDX-License-Identifier: MIT\\npragma solidity >=0.8.0 <0.9.0;\\n\\nimport { PredictionMarketToken } from \\\"./PredictionMarketToken.sol\\\";\\nimport { Ownable } from \\\"@openzeppelin/contracts/access/Ownable.sol\\\";\\n\\ncontract PredictionMarket is Ownable {\\n    /////////////////\\n    /// Errors //////\\n    /////////////////\\n\\n    error PredictionMarket__MustProvideETHForInitialLiquidity();\\n    error PredictionMarket__InvalidProbability();\\n    error PredictionMarket__PredictionAlreadyReported();\\n    error PredictionMarket__OnlyOracleCanReport();\\n    error PredictionMarket__OwnerCannotCall();\\n    error PredictionMarket__PredictionNotReported();\\n    error PredictionMarket__InsufficientWinningTokens();\\n    error PredictionMarket__AmountMustBeGreaterThanZero();\\n    error PredictionMarket__MustSendExactETHAmount();\\n    error PredictionMarket__InsufficientTokenReserve(Outcome _outcome, uint256 _amountToken);\\n    error PredictionMarket__TokenTransferFailed();\\n    error PredictionMarket__ETHTransferFailed();\\n    error PredictionMarket__InsufficientBalance(uint256 _tradingAmount, uint256 _userBalance);\\n    error PredictionMarket__InsufficientAllowance(uint256 _tradingAmount, uint256 _allowance);\\n    error PredictionMarket__InsufficientLiquidity();\\n    error PredictionMarket__InvalidPercentageToLock();\\n\\n    //////////////////////////\\n    /// State Variables //////\\n    //////////////////////////\\n\\n    enum Outcome {\\n        YES,\\n        NO\\n    }\\n\\n    uint256 private constant PRECISION = 1e18;\\n\\n    /// Checkpoint 2 ///\\n        // Immutable variables\\n    address public immutable i_oracle;\\n    uint256 public immutable i_initialTokenValue;\\n    uint256 public immutable i_initialYesProbability;\\n    uint256 public immutable i_percentageLocked;\\n    \\n    // State variables (string cannot be immutable)\\n    string public s_question;\\n    \\n    // State variables that can change\\n    uint256 public s_ethCollateral;\\n    uint256 public s_lpTradingRevenue;\\n\\n    /// Checkpoint 3 ///\\n    // Token contracts\\n    PredictionMarketToken public immutable i_yesToken;\\n    PredictionMarketToken public immutable i_noToken;\\n\\n    /// Checkpoint 5 ///\\n    // Oracle state\\n    bool public s_isReported;\\n    PredictionMarketToken public s_winningToken;\\n\\n    /////////////////////////\\n    /// Events //////\\n    /////////////////////////\\n\\n    event TokensPurchased(address indexed buyer, Outcome outcome, uint256 amount, uint256 ethAmount);\\n    event TokensSold(address indexed seller, Outcome outcome, uint256 amount, uint256 ethAmount);\\n    event WinningTokensRedeemed(address indexed redeemer, uint256 amount, uint256 ethAmount);\\n    event MarketReported(address indexed oracle, Outcome winningOutcome, address winningToken);\\n    event MarketResolved(address indexed resolver, uint256 totalEthToSend);\\n    event LiquidityAdded(address indexed provider, uint256 ethAmount, uint256 tokensAmount);\\n    event LiquidityRemoved(address indexed provider, uint256 ethAmount, uint256 tokensAmount);\\n\\n    /////////////////\\n    /// Modifiers ///\\n    /////////////////\\n\\n    /// Checkpoint 5 ///\\n    modifier predictionNotReported() {\\n        if (s_isReported) {\\n            revert PredictionMarket__PredictionAlreadyReported();\\n        }\\n        _;\\n    }\\n\\n    /// Checkpoint 6 ///\\n\\n    /// Checkpoint 8 ///\\n    modifier amountMustBeGreaterThanZero(uint256 _amount) {\\n        if (_amount == 0) {\\n            revert PredictionMarket__AmountMustBeGreaterThanZero();\\n        }\\n        _;\\n    }\\n    \\n    modifier ownerCannotCall() {\\n        if (msg.sender == owner()) {\\n            revert PredictionMarket__OwnerCannotCall();\\n        }\\n        _;\\n    }\\n    \\n    modifier predictionReported() {\\n        if (!s_isReported) {\\n            revert PredictionMarket__PredictionNotReported();\\n        }\\n        _;\\n    }\\n\\n    //////////////////\\n    ////Constructor///\\n    //////////////////\\n\\n    constructor(\\n        address _liquidityProvider,\\n        address _oracle,\\n        string memory _question,\\n        uint256 _initialTokenValue,\\n        uint8 _initialYesProbability,\\n        uint8 _percentageToLock\\n    ) payable Ownable(_liquidityProvider) {\\n        /// Checkpoint 2 ////\\n        // Validate inputs\\n        if (msg.value == 0) {\\n            revert PredictionMarket__MustProvideETHForInitialLiquidity();\\n        }\\n        if (_initialYesProbability == 0 || _initialYesProbability >= 100) {\\n            revert PredictionMarket__InvalidProbability();\\n        }\\n        if (_percentageToLock == 0 || _percentageToLock >= 100) {\\n            revert PredictionMarket__InvalidPercentageToLock();\\n        }\\n        \\n        // Set immutable variables\\n        i_oracle = _oracle;\\n        s_question = _question;\\n        i_initialTokenValue = _initialTokenValue;\\n        i_initialYesProbability = _initialYesProbability;\\n        i_percentageLocked = _percentageToLock;\\n        \\n        // Initialize state variables\\n        s_ethCollateral = msg.value;\\n        s_lpTradingRevenue = 0;\\n        \\n        /// Checkpoint 3 ////\\n        // Calculate initial token amount with proper precision\\n        // msg.value is in wei, _initialTokenValue is also in wei\\n        // Result should maintain 18 decimal precision\\n        uint256 initialTokenAmount = (msg.value * 1e18) / _initialTokenValue;\\n        \\n        // Deploy Yes and No token contracts with full initial supply\\n        i_yesToken = new PredictionMarketToken(\\\"Yes\\\", \\\"Y\\\", _liquidityProvider, initialTokenAmount);\\n        i_noToken = new PredictionMarketToken(\\\"No\\\", \\\"N\\\", _liquidityProvider, initialTokenAmount);\\n        \\n        // Calculate locked token amounts based on probability and percentage to lock\\n        uint256 lockedYes = (initialTokenAmount * _initialYesProbability * _percentageToLock * 2) / 10000;\\n        uint256 lockedNo = (initialTokenAmount * (100 - _initialYesProbability) * _percentageToLock * 2) / 10000;\\n        \\n        // Transfer locked tokens from this contract to the liquidity provider\\n        // (tokens are initially minted to this contract via PredictionMarketToken constructor)\\n        i_yesToken.transfer(_liquidityProvider, lockedYes);\\n        i_noToken.transfer(_liquidityProvider, lockedNo);\\n    }\\n\\n    /////////////////\\n    /// Functions ///\\n    /////////////////\\n\\n    /**\\n     * @notice Add liquidity to the prediction market and mint tokens\\n     * @dev Only the owner can add liquidity and only if the prediction is not reported\\n     */\\n    function addLiquidity() external payable onlyOwner predictionNotReported {\\n        //// Checkpoint 4 ////\\n        // Validate input\\n        if (msg.value == 0) {\\n            revert PredictionMarket__AmountMustBeGreaterThanZero();\\n        }\\n        \\n        // Calculate how many tokens to mint based on ETH sent\\n        uint256 tokensToMint = (msg.value * 1e18) / i_initialTokenValue;\\n        \\n        // Update state\\n        s_ethCollateral += msg.value;\\n        \\n        // Mint tokens to this contract\\n        i_yesToken.mint(address(this), tokensToMint);\\n        i_noToken.mint(address(this), tokensToMint);\\n        \\n        // Emit event\\n        emit LiquidityAdded(msg.sender, msg.value, tokensToMint);\\n    }\\n\\n    /**\\n     * @notice Remove liquidity from the prediction market and burn respective tokens, if you remove liquidity before prediction ends you got no share of lpReserve\\n     * @dev Only the owner can remove liquidity and only if the prediction is not reported\\n     * @param _ethToWithdraw Amount of ETH to withdraw from liquidity pool\\n     */\\n    function removeLiquidity(uint256 _ethToWithdraw) external onlyOwner predictionNotReported {\\n        //// Checkpoint 4 ////\\n        // Validate input\\n        if (_ethToWithdraw == 0) {\\n            revert PredictionMarket__AmountMustBeGreaterThanZero();\\n        }\\n        \\n        // Calculate how many tokens to burn based on ETH to withdraw\\n        uint256 tokensToBurn = (_ethToWithdraw * 1e18) / i_initialTokenValue;\\n        \\n        // Check if we have enough tokens in the contract\\n        if (i_yesToken.balanceOf(address(this)) < tokensToBurn) {\\n            revert PredictionMarket__InsufficientTokenReserve(Outcome.YES, tokensToBurn);\\n        }\\n        if (i_noToken.balanceOf(address(this)) < tokensToBurn) {\\n            revert PredictionMarket__InsufficientTokenReserve(Outcome.NO, tokensToBurn);\\n        }\\n        \\n        // Check if we have enough ETH collateral\\n        if (s_ethCollateral < _ethToWithdraw) {\\n            revert PredictionMarket__InsufficientLiquidity();\\n        }\\n        \\n        // Update state\\n        s_ethCollateral -= _ethToWithdraw;\\n        \\n        // Burn tokens from this contract\\n        i_yesToken.burn(address(this), tokensToBurn);\\n        i_noToken.burn(address(this), tokensToBurn);\\n        \\n        // Transfer ETH to owner\\n        (bool success, ) = payable(msg.sender).call{value: _ethToWithdraw}(\\\"\\\");\\n        if (!success) {\\n            revert PredictionMarket__ETHTransferFailed();\\n        }\\n        \\n        // Emit event\\n        emit LiquidityRemoved(msg.sender, _ethToWithdraw, tokensToBurn);\\n    }\\n\\n    /**\\n     * @notice Report the winning outcome for the prediction\\n     * @dev Only the oracle can report the winning outcome and only if the prediction is not reported\\n     * @param _winningOutcome The winning outcome (YES or NO)\\n     */\\n    function report(Outcome _winningOutcome) external predictionNotReported {\\n        //// Checkpoint 5 ////\\n        // Validate that only oracle can report\\n        if (msg.sender != i_oracle) {\\n            revert PredictionMarket__OnlyOracleCanReport();\\n        }\\n        \\n        // Set the winning token based on outcome\\n        if (_winningOutcome == Outcome.YES) {\\n            s_winningToken = i_yesToken;\\n        } else {\\n            s_winningToken = i_noToken;\\n        }\\n        \\n        // Mark prediction as reported\\n        s_isReported = true;\\n        \\n        // Emit event\\n        emit MarketReported(msg.sender, _winningOutcome, address(s_winningToken));\\n    }\\n\\n    /**\\n     * @notice Owner of contract can redeem winning tokens held by the contract after prediction is resolved and get ETH from the contract including LP revenue and collateral back\\n     * @dev Only callable by the owner and only if the prediction is resolved\\n     * @return ethRedeemed The amount of ETH redeemed\\n     */\\n    function resolveMarketAndWithdraw() external onlyOwner returns (uint256 ethRedeemed) {\\n        /// Checkpoint 6 ////\\n        // Check if prediction has been reported\\n        if (!s_isReported) {\\n            revert PredictionMarket__PredictionNotReported();\\n        }\\n        \\n        // Get the amount of winning tokens held by the contract\\n        uint256 winningTokensInContract = s_winningToken.balanceOf(address(this));\\n        \\n        // Calculate ETH equivalent of winning tokens\\n        uint256 ethFromWinningTokens = (winningTokensInContract * i_initialTokenValue) / PRECISION;\\n        \\n        // Total ETH to send = ETH from winning tokens + trading revenue\\n        ethRedeemed = ethFromWinningTokens + s_lpTradingRevenue;\\n        \\n        // Burn all winning tokens held by the contract\\n        if (winningTokensInContract > 0) {\\n            s_winningToken.burn(address(this), winningTokensInContract);\\n        }\\n        \\n        // Reset trading revenue (it's being withdrawn)\\n        s_lpTradingRevenue = 0;\\n        \\n        // Transfer ETH to owner\\n        (bool success, ) = payable(msg.sender).call{value: ethRedeemed}(\\\"\\\");\\n        if (!success) {\\n            revert PredictionMarket__ETHTransferFailed();\\n        }\\n        \\n        // Emit event\\n        emit MarketResolved(msg.sender, ethRedeemed);\\n    }\\n\\n    /**\\n     * @notice Buy prediction outcome tokens with ETH, need to call priceInETH function first to get right amount of tokens to buy\\n     * @param _outcome The possible outcome (YES or NO) to buy tokens for\\n     * @param _amountTokenToBuy Amount of tokens to purchase\\n     */\\n    function buyTokensWithETH(Outcome _outcome, uint256 _amountTokenToBuy) \\n        external \\n        payable \\n        predictionNotReported\\n        amountMustBeGreaterThanZero(_amountTokenToBuy)\\n        ownerCannotCall\\n    {\\n        /// Checkpoint 8 ////\\n        // Get the correct price for this purchase\\n        uint256 requiredEthAmount = getBuyPriceInEth(_outcome, _amountTokenToBuy);\\n        \\n        // Check if exact ETH amount was sent\\n        if (msg.value != requiredEthAmount) {\\n            revert PredictionMarket__MustSendExactETHAmount();\\n        }\\n        \\n        // Check if contract has enough tokens\\n        (uint256 currentTokenReserve, ) = _getCurrentReserves(_outcome);\\n        if (currentTokenReserve < _amountTokenToBuy) {\\n            revert PredictionMarket__InsufficientLiquidity();\\n        }\\n        \\n        // Update trading revenue (LP gets the ETH)\\n        s_lpTradingRevenue += msg.value;\\n        \\n        // Transfer tokens to buyer\\n        PredictionMarketToken targetToken = (_outcome == Outcome.YES) ? i_yesToken : i_noToken;\\n        targetToken.transfer(msg.sender, _amountTokenToBuy);\\n        \\n        // Emit event\\n        emit TokensPurchased(msg.sender, _outcome, _amountTokenToBuy, msg.value);\\n    }\\n\\n    /**\\n     * @notice Sell prediction outcome tokens for ETH, need to call priceInETH function first to get right amount of tokens to buy\\n     * @param _outcome The possible outcome (YES or NO) to sell tokens for\\n     * @param _tradingAmount The amount of tokens to sell\\n     */\\n    function sellTokensForEth(Outcome _outcome, uint256 _tradingAmount)\\n        external\\n        predictionNotReported\\n        amountMustBeGreaterThanZero(_tradingAmount)\\n        ownerCannotCall\\n    {\\n        /// Checkpoint 8 ////\\n        PredictionMarketToken targetToken = (_outcome == Outcome.YES) ? i_yesToken : i_noToken;\\n        \\n        // Check if user has enough tokens\\n        uint256 userBalance = targetToken.balanceOf(msg.sender);\\n        if (userBalance < _tradingAmount) {\\n            revert PredictionMarket__InsufficientBalance(_tradingAmount, userBalance);\\n        }\\n        \\n        // Check if user has approved the contract\\n        uint256 allowance = targetToken.allowance(msg.sender, address(this));\\n        if (allowance < _tradingAmount) {\\n            revert PredictionMarket__InsufficientAllowance(_tradingAmount, allowance);\\n        }\\n        \\n        // Get the ETH amount user should receive\\n        uint256 ethToSend = getSellPriceInEth(_outcome, _tradingAmount);\\n        \\n        // Check if contract has enough ETH (from trading revenue)\\n        if (s_lpTradingRevenue < ethToSend) {\\n            revert PredictionMarket__InsufficientLiquidity();\\n        }\\n        \\n        // Update trading revenue (subtract the ETH being sent)\\n        s_lpTradingRevenue -= ethToSend;\\n        \\n        // Transfer tokens from user to contract\\n        targetToken.transferFrom(msg.sender, address(this), _tradingAmount);\\n        \\n        // Transfer ETH to user\\n        (bool success, ) = payable(msg.sender).call{value: ethToSend}(\\\"\\\");\\n        if (!success) {\\n            revert PredictionMarket__ETHTransferFailed();\\n        }\\n        \\n        // Emit event\\n        emit TokensSold(msg.sender, _outcome, _tradingAmount, ethToSend);\\n    }\\n\\n    /**\\n     * @notice Redeem winning tokens for ETH after prediction is resolved, winning tokens are burned and user receives ETH\\n     * @dev Only if the prediction is resolved\\n     * @param _amount The amount of winning tokens to redeem\\n     */\\n    function redeemWinningTokens(uint256 _amount) \\n        external\\n        predictionReported\\n        amountMustBeGreaterThanZero(_amount)\\n        ownerCannotCall\\n    {\\n        /// Checkpoint 9 ////\\n        // Check if user has enough winning tokens\\n        uint256 userWinningTokens = s_winningToken.balanceOf(msg.sender);\\n        if (userWinningTokens < _amount) {\\n            revert PredictionMarket__InsufficientWinningTokens();\\n        }\\n        \\n        // Calculate ETH to pay out\\n        uint256 ethToReceive = (_amount * i_initialTokenValue) / PRECISION;\\n        \\n        // Check if contract has enough ETH collateral\\n        if (s_ethCollateral < ethToReceive) {\\n            revert PredictionMarket__InsufficientLiquidity();\\n        }\\n        \\n        // Update collateral\\n        s_ethCollateral -= ethToReceive;\\n        \\n        // Burn winning tokens directly from user (no need for approval)\\n        s_winningToken.burn(msg.sender, _amount);\\n        \\n        // Transfer ETH to user\\n        (bool success, ) = payable(msg.sender).call{value: ethToReceive}(\\\"\\\");\\n        if (!success) {\\n            revert PredictionMarket__ETHTransferFailed();\\n        }\\n        \\n        // Emit event\\n        emit WinningTokensRedeemed(msg.sender, _amount, ethToReceive);\\n    }\\n\\n    /**\\n     * @notice Calculate the total ETH price for buying tokens\\n     * @param _outcome The possible outcome (YES or NO) to buy tokens for\\n     * @param _tradingAmount The amount of tokens to buy\\n     * @return The total ETH price\\n     */\\n    function getBuyPriceInEth(Outcome _outcome, uint256 _tradingAmount) public view returns (uint256) {\\n        /// Checkpoint 7 ////\\n        return _calculatePriceInEth(_outcome, _tradingAmount, false);\\n    }\\n\\n    /**\\n     * @notice Calculate the total ETH price for selling tokens\\n     * @param _outcome The possible outcome (YES or NO) to sell tokens for\\n     * @param _tradingAmount The amount of tokens to sell\\n     * @return The total ETH price\\n     */\\n    function getSellPriceInEth(Outcome _outcome, uint256 _tradingAmount) public view returns (uint256) {\\n        /// Checkpoint 7 ////\\n        return _calculatePriceInEth(_outcome, _tradingAmount, true);\\n    }\\n\\n    /////////////////////////\\n    /// Helper Functions ///\\n    ////////////////////////\\n\\n    /**\\n     * @dev Internal helper to calculate ETH price for both buying and selling\\n     * @param _outcome The possible outcome (YES or NO)\\n     * @param _tradingAmount The amount of tokens\\n     * @param _isSelling Whether this is a sell calculation\\n     */\\n    function _calculatePriceInEth(\\n        Outcome _outcome,\\n        uint256 _tradingAmount,\\n        bool _isSelling\\n    ) private view returns (uint256) {\\n        /// Checkpoint 7 ////\\n        // Get current reserves (target token reserve, other token reserve)\\n        (uint256 currentTokenReserve, uint256 otherTokenReserve) = _getCurrentReserves(_outcome);\\n        \\n        // Check if there's enough liquidity\\n        if (!_isSelling && currentTokenReserve < _tradingAmount) {\\n            revert PredictionMarket__InsufficientLiquidity();\\n        }\\n        \\n        // Calculate initial token amount from total supply\\n        uint256 initialTokenAmount = _outcome == Outcome.YES ? \\n            i_yesToken.totalSupply() : i_noToken.totalSupply();\\n        \\n        // Calculate tokens sold BEFORE trade\\n        uint256 currentTokenSoldBefore = initialTokenAmount - currentTokenReserve;\\n        uint256 otherTokenSold = _outcome == Outcome.YES ? \\n            i_noToken.totalSupply() - i_noToken.balanceOf(address(this)) :\\n            i_yesToken.totalSupply() - i_yesToken.balanceOf(address(this));\\n        uint256 totalTokensSoldBefore = currentTokenSoldBefore + otherTokenSold;\\n        \\n        // Calculate probability BEFORE trade\\n        uint256 probabilityBefore = _calculateProbability(currentTokenSoldBefore, totalTokensSoldBefore);\\n        \\n        // Calculate tokens sold AFTER trade\\n        uint256 currentTokenSoldAfter;\\n        uint256 totalTokensSoldAfter;\\n        \\n        if (_isSelling) {\\n            currentTokenSoldAfter = currentTokenSoldBefore - _tradingAmount;\\n            totalTokensSoldAfter = totalTokensSoldBefore - _tradingAmount;\\n        } else {\\n            currentTokenSoldAfter = currentTokenSoldBefore + _tradingAmount;\\n            totalTokensSoldAfter = totalTokensSoldBefore + _tradingAmount;\\n        }\\n        \\n        // Calculate probability AFTER trade\\n        uint256 probabilityAfter = _calculateProbability(currentTokenSoldAfter, totalTokensSoldAfter);\\n        \\n        // Calculate average probability\\n        uint256 probabilityAvg = (probabilityBefore + probabilityAfter) / 2;\\n        \\n        // Calculate price: initialTokenValue * probabilityAvg * tradingAmount\\n        return (i_initialTokenValue * probabilityAvg * _tradingAmount) / (PRECISION * PRECISION);\\n    }\\n\\n    /**\\n     * @dev Internal helper to get the current reserves of the tokens\\n     * @param _outcome The possible outcome (YES or NO)\\n     * @return The current reserves of the tokens\\n     */\\n    function _getCurrentReserves(Outcome _outcome) private view returns (uint256, uint256) {\\n        /// Checkpoint 7 ////\\n        uint256 yesTokenReserve = i_yesToken.balanceOf(address(this));\\n        uint256 noTokenReserve = i_noToken.balanceOf(address(this));\\n        \\n        if (_outcome == Outcome.YES) {\\n            return (yesTokenReserve, noTokenReserve);\\n        } else {\\n            return (noTokenReserve, yesTokenReserve);\\n        }\\n    }\\n\\n    /**\\n     * @dev Internal helper to calculate the probability of the tokens\\n     * @param tokensSold The number of tokens sold\\n     * @param totalSold The total number of tokens sold\\n     * @return The probability of the tokens\\n     */\\n    function _calculateProbability(uint256 tokensSold, uint256 totalSold) private pure returns (uint256) {\\n        /// Checkpoint 7 ////\\n        if (totalSold == 0) {\\n            return PRECISION / 2; // 50% if no tokens sold\\n        }\\n        return (tokensSold * PRECISION) / totalSold;\\n    }\\n\\n    /////////////////////////\\n    /// Getter Functions ///\\n    ////////////////////////\\n\\n    /**\\n     * @notice Get the prediction details\\n     */\\n    function getPrediction()\\n        external\\n        view\\n        returns (\\n            string memory question,\\n            string memory outcome1,\\n            string memory outcome2,\\n            address oracle,\\n            uint256 initialTokenValue,\\n            uint256 yesTokenReserve,\\n            uint256 noTokenReserve,\\n            bool isReported,\\n            address yesToken,\\n            address noToken,\\n            address winningToken,\\n            uint256 ethCollateral,\\n            uint256 lpTradingRevenue,\\n            address predictionMarketOwner,\\n            uint256 initialProbability,\\n            uint256 percentageLocked\\n        )\\n    {\\n        /// Checkpoint 3 ////\\n        oracle = i_oracle;\\n        initialTokenValue = i_initialTokenValue;\\n        percentageLocked = i_percentageLocked;\\n        initialProbability = i_initialYesProbability;\\n        question = s_question;\\n        ethCollateral = s_ethCollateral;\\n        lpTradingRevenue = s_lpTradingRevenue;\\n        predictionMarketOwner = owner();\\n        yesToken = address(i_yesToken);\\n        noToken = address(i_noToken);\\n        outcome1 = i_yesToken.name();\\n        outcome2 = i_noToken.name();\\n        yesTokenReserve = i_yesToken.balanceOf(address(this));\\n        noTokenReserve = i_noToken.balanceOf(address(this));\\n        /// Checkpoint 5 ////\\n        isReported = s_isReported;\\n        winningToken = address(s_winningToken);\\n    }\\n}\\n\",\"keccak256\":\"0xd5875fe8c4fedfbe74d91dfb502cc894cc6982b7ca035c1dd8d0976d7190309e\",\"license\":\"MIT\"},\"contracts/PredictionMarketToken.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\npragma solidity >=0.8.0 <0.9.0;\\n\\nimport \\\"@openzeppelin/contracts/token/ERC20/ERC20.sol\\\";\\n\\ncontract PredictionMarketToken is ERC20 {\\n    error PredictionMarketToken__OnlyPredictionMarketCanMint();\\n    error PredictionMarketToken__OnlyPredictionMarketCanBurn();\\n    error PredictionMarketToken__LiquidityProviderCantTransfer();\\n\\n    address public predictionMarket;\\n    address public liquidityProvider;\\n\\n    constructor(\\n        string memory name,\\n        string memory symbol,\\n        address _liquidityProvider,\\n        uint256 initialSupply\\n    ) ERC20(name, symbol) {\\n        predictionMarket = msg.sender;\\n        liquidityProvider = _liquidityProvider;\\n        _mint(msg.sender, initialSupply);\\n    }\\n\\n    function mint(address to, uint256 amount) external {\\n        if (msg.sender != predictionMarket) {\\n            revert PredictionMarketToken__OnlyPredictionMarketCanMint();\\n        }\\n        _mint(to, amount);\\n    }\\n\\n    function burn(address from, uint256 amount) external {\\n        if (msg.sender != predictionMarket) {\\n            revert PredictionMarketToken__OnlyPredictionMarketCanBurn();\\n        }\\n        _burn(from, amount);\\n    }\\n\\n    function transfer(address to, uint256 amount) public override returns (bool) {\\n        if (msg.sender == liquidityProvider) {\\n            revert PredictionMarketToken__LiquidityProviderCantTransfer();\\n        }\\n        return super.transfer(to, amount);\\n    }\\n\\n    function transferFrom(address from, address to, uint256 amount) public override returns (bool) {\\n        if (from == liquidityProvider) {\\n            revert PredictionMarketToken__LiquidityProviderCantTransfer();\\n        }\\n        return super.transferFrom(from, to, amount);\\n    }\\n}\\n\",\"keccak256\":\"0x40c7d7a0f6636063f6ebfb5600755da37ad5e67d84bdb082e54001525eb0896b\",\"license\":\"MIT\"}},\"version\":1}",
+  "bytecode": "0x61014060408181526200375880380380916200001c8286620006fa565b843982019060c0918284820312620006f55762000039846200071e565b916020620000498187016200071e565b8683015190946001600160401b03949091858111620006f5578801601f91808383011215620006f557815199878b116200055a578651601f19939092620000978d87018616890185620006fa565b8c8452878d83010111620006f55760005b8c8110620006e1575050600086620000d59c840101526060810151620000dd60a060809d8e850162000733565b930162000733565b946001600160a01b0394878616938415620006c957600080546001600160a01b03198116871782558c519187918a16907f8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e09080a33415620006ba575060ff169687158015620006ae575b6200069d5760ff169b8c15801562000691575b62000680578e528451918b83116200055a576001958654928784811c9416801562000675575b8c8510146200065f578b848487961162000602575b50508b9284116001146200059d575060009262000591575b5050600019600383901b1c191690841b1783555b8060a052848b528960e052346002556000600355670de0b6b3a76400008034029034820403620005395781156200057b570490875198610d8690818b01908b8210818311176200055a578b8f928f8089918e6003620029d2988a8a89398087528601526259657360e81b60a0860152840152820152605960f81b60e0820152858d8201528660608201526101009d8e910301906000f0801562000570578c528a5193838501918211858310176200055a578f8f60028f96928a9389978839808652850152614e6f60f01b60a0850152808d850152830152602760f91b60e08301528b8201528460608201520301906000f09889156200054f57610120998a52620002d781620002d1878562000742565b62000742565b9485841b9580870460021490151715620005395760640360ff811162000539576200030b9260ff620002d192169062000742565b80911b908082046002149015171562000539578651865163a9059cbb60e01b8082526001600160a01b0387166004830152612710958690046024830152939187908290604490829060009087165af180156200052e579160009188969594936200050c575b508a5189519485526001600160a01b039790971660048501529390910460248301529093849260449284929091165af180156200050157620004cc575b505051926122619485620007718639518481816105b001528181610b6d01526111a9015260a05184818161024401528181610420015281816105d70152818161079d01528181611072015281816112590152611a400152518381816101de015261063a015260e0518381816106610152610ace015251828181610283015281816104d0015281816107e201528181610bd201528181610cb201528181610d7f015281816114cb0152818161190e01528181611af301528181611d1d01528181611eb201526120a20152518181816102ee015281816104ac0152818161082501528181610c3601528181610f9b015281816113e8015281816115890152818161196e01528181611c5101528181611d7d01528181611ffe01526120ea0152f35b81620004f092903d10620004f9575b620004e78183620006fa565b81019062000756565b503880620003ad565b503d620004db565b83513d6000823e3d90fd5b6200052690873d8911620004f957620004e78183620006fa565b503862000370565b88513d6000823e3d90fd5b634e487b7160e01b600052601160045260246000fd5b87513d6000823e3d90fd5b634e487b7160e01b600052604160045260246000fd5b8b513d6000823e3d90fd5b634e487b7160e01b600052601260045260246000fd5b015190503880620001ad565b87949291921691846000528b6000209260005b8d828210620005eb5750508411620005d1575b505050811b018355620001c1565b015160001960f88460031b161c19169055388080620005c3565b8385015186558a97909501949384019301620005b0565b9091929394508860005284826000209181880160051c830193881062000655575b9187968b92969594930160051c01915b8281106200064557508d915062000195565b600081558796508a910162000633565b9250819262000623565b634e487b7160e01b600052602260045260246000fd5b93607f169362000180565b8a5163103731c360e21b8152600490fd5b5060648d10156200015a565b8a516324f7391760e21b8152600490fd5b50606488101562000147565b63fe6ef5a160e01b8152600490fd5b8a51631e4fbdf760e01b815260006004820152602490fd5b8181018801518482018901528701620000a8565b600080fd5b601f909101601f19168101906001600160401b038211908210176200055a57604052565b51906001600160a01b0382168203620006f557565b519060ff82168203620006f557565b818102929181159184041417156200053957565b90816020910312620006f557518015158103620006f5579056fe608060408181526004908136101561001657600080fd5b600092833560e01c90816306a9cd5e1461144c5750806314926d98146114175780631816ca6f146113d35780632dc7fd76146113b75780634c5b59a5146111d85780635cb2deb51461119457806365e23abc1461100057806370a38aee14610d3b578063715018a614610ce157806379b3d94a14610c9d5780637c1bb47e14610c7a578063892d0f5014610b385780638da5cb5b14610b105780638dfeb95214610af1578063910ec81b14610ab657806391c721e314610a8a5780639c8f9f231461074a5780639f615ee114610469578063aa7a939914610443578063ac3b90bb14610408578063df592ec3146103e9578063e8078d9414610205578063f1ce1640146101c65763f2fde38b1461012c57600080fd5b346101c25760203660031901126101c2576001600160a01b038235818116939192908490036101be5761015d6117a0565b83156101a8575050600054826bffffffffffffffffffffffff60a01b821617600055167f8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e0600080a380f35b51631e4fbdf760e01b8152908101849052602490fd5b8480fd5b8280fd5b838234610201578160031936011261020157602090517f00000000000000000000000000000000000000000000000000000000000000008152f35b5080fd5b50826003193601126101c2576102196117a0565b60ff8254166103dc5734156103cf57670de0b6b3a764000080340290348204036103bc5761026984917f0000000000000000000000000000000000000000000000000000000000000000906117f5565b9261027634600254611815565b6002556001600160a01b037f000000000000000000000000000000000000000000000000000000000000000081169190823b1561039a5784516340c10f1960e01b80825230848301908152602081018990529094869183919082908490829060400103925af180156103b25790859161039e575b50507f00000000000000000000000000000000000000000000000000000000000000001691823b1561039a578451908152309181019182526020820186905291839183919082908490829060400103925af180156103905761037c575b5050807fac1d76749e5447b7b16f5ab61447e1bd502f3bb4807af3b28e620d1700a6ee4591519234845260208401523392a280f35b61038590611624565b6101c2578238610347565b83513d84823e3d90fd5b8380fd5b6103a790611624565b61039a5783386102ea565b86513d87823e3d90fd5b634e487b7160e01b845260118352602484fd5b51632688641b60e21b8152fd5b516378e34bb960e01b8152fd5b8382346102015781600319360112610201576020906002549051908152f35b838234610201578160031936011261020157602090517f00000000000000000000000000000000000000000000000000000000000000008152f35b5082346104665780600319360112610466575060ff602092541690519015158152f35b80fd5b50829034610201578160031936011261020157610484611670565b600254600354845484516306fdde0360e01b80825294966001600160a01b03928316959394937f00000000000000000000000000000000000000000000000000000000000000008416917f000000000000000000000000000000000000000000000000000000000000000085169181858d81865afa94851561072457829561072e575b50895190815281818d81875afa908115610724578291610702575b508951996370a0823160e01b9c8d8c5230818d015260209d8e8d602481895afa9c8d156106f8578f90869e6106c9575b5083519182523083830152816024818a5afa9485156106be579461068a575b50549581519d8e809e610200808352820161058b9161177b565b9181830391015261059b9161177b565b908c8203908d01526105ac9161177b565b98857f00000000000000000000000000000000000000000000000000000000000000001660608c01527f000000000000000000000000000000000000000000000000000000000000000060808c015260a08b015260c08a015260ff8316151560e08a015261010089015261012088015260081c166101408601526101608501526101808401526101a08301527f00000000000000000000000000000000000000000000000000000000000000006101c08301527f00000000000000000000000000000000000000000000000000000000000000006101e08301520390f35b9093508d81813d83116106b7575b6106a2818361164e565b810103126106b25751928e610571565b600080fd5b503d610698565b8351903d90823e3d90fd5b809e50813d83116106f1575b6106df818361164e565b810103126106b2578e9c519c38610552565b503d6106d5565b83513d87823e3d90fd5b61071e91503d8084833e610716818361164e565b8101906121cc565b8c610522565b8a513d84823e3d90fd5b6107439195503d8084833e610716818361164e565b938c610507565b5082903461020157602090816003193601126101c25783359161076b6117a0565b60ff855416610a7a578215610a6a57670de0b6b3a76400008302670de0b6b3a763ffff1984820401610a57576107c2907f0000000000000000000000000000000000000000000000000000000000000000906117f5565b82516370a0823160e01b8082523088830152919291906001600160a01b037f00000000000000000000000000000000000000000000000000000000000000008116918481602481865afa908115610a4d579086918a91610a1c575b50106109fe577f00000000000000000000000000000000000000000000000000000000000000001691855190815230898201528381602481865afa9081156109955790859189916109cd575b50106109af5760025486811061099f578661088391611845565b600255803b1561097d578451632770a7eb60e21b80825230828b01908152602081018790529092899183919082908490829060400103925af1801561099557908891610981575b5050813b1561097d57845190815230818901908152602081018590529091879183919082908490829060400103925af180156109735790869161095f575b5080808087335af161091861186e565b501561094f57825193845283015233917f96cd817c6329656790ef8fba7675405193677d39619571282f5e21f3a98cd0599190a280f35b8251632fdb18b560e01b81528690fd5b61096890611624565b6101be578487610908565b84513d88823e3d90fd5b8680fd5b61098a90611624565b61097d5786896108ca565b86513d8a823e3d90fd5b855163224e54d760e01b81528990fd5b845163a4d71b8160e01b81526001818a015260248101859052604490fd5b809250858092503d83116109f7575b6109e6818361164e565b810103126106b2578490518a610869565b503d6109dc565b855163a4d71b8160e01b81526000818b015260248101869052604490fd5b809250868092503d8311610a46575b610a35818361164e565b810103126106b2578590518b61081d565b503d610a2b565b87513d8b823e3d90fd5b634e487b7160e01b855260118652602485fd5b8151632688641b60e21b81528590fd5b81516378e34bb960e01b81528590fd5b5090346101c257826003193601126101c25754905160089190911c6001600160a01b0316815260209150f35b838234610201578160031936011261020157602090517f00000000000000000000000000000000000000000000000000000000000000008152f35b8382346102015781600319360112610201576020906003549051908152f35b838234610201578160031936011261020157905490516001600160a01b039091168152602090f35b508290346102015760203660031901126102015782359060028210156101c257835460ff8116610a7a576001600160a01b03907f000000000000000000000000000000000000000000000000000000000000000082163303610c6a57948394957f54abe5cff8746fc59eefd3a10a4e9821354cd951ffef23d64fdb7939b6e2e4199415600014610c2957508054610100600160a81b0319167f000000000000000000000000000000000000000000000000000000000000000060081b610100600160a81b03161781555b600160ff1982541617809155610c1a83518096611822565b60081c1660208401523392a280f35b610100600160a81b0319167f000000000000000000000000000000000000000000000000000000000000000060081b610100600160a81b0316178155610c02565b825163d101b32160e01b81528690fd5b83823461020157602090610c96610c9036611605565b90611ce9565b9051908152f35b838234610201578160031936011261020157517f00000000000000000000000000000000000000000000000000000000000000006001600160a01b03168152602090f35b8334610466578060031936011261046657610cfa6117a0565b600080546001600160a01b0319811682556001600160a01b03167f8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e08280a380f35b5090346101c257610d4b36611605565b909260ff835416610ff1578115610fe25784546001600160a01b039081163314610fd2576002851015610fbf5784610f99577f00000000000000000000000000000000000000000000000000000000000000005b169281516370a0823160e01b815233828201526020908181602481895afa908115610eed578891610f6c575b50848110610f5057508251636eb1769f60e11b815233838201523060248201528181604481895afa908115610eed578891610f23575b50848110610f075750610e148487611ce9565b94600354868110610ef7578891610e2c888593611845565b60035560648651809481936323b872dd60e01b835233898401523060248401528a60448401525af18015610eed57610ebf575b50508580808087335af1610e7161186e565b5015610eb1575090610eab7fdb6c1cc84b96330a9be015b7f4d49df42a035945bf4bc3423e48a6e4259dbb7b9392519283923396846118b6565b0390a280f35b9051632fdb18b560e01b8152fd5b81610ede92903d10610ee6575b610ed6818361164e565b81019061189e565b503880610e5f565b503d610ecc565b84513d8a823e3d90fd5b845163224e54d760e01b81528490fd5b90508360449351926377594e6960e01b84528301526024820152fd5b90508181813d8311610f49575b610f3a818361164e565b810103126106b2575138610e01565b503d610f30565b905083604493519263053ab6d560e21b84528301526024820152fd5b90508181813d8311610f92575b610f83818361164e565b810103126106b2575138610dcb565b503d610f79565b7f0000000000000000000000000000000000000000000000000000000000000000610d9f565b634e487b7160e01b865260218452602486fd5b815163086b2ac360e41b81528490fd5b51632688641b60e21b81529050fd5b516378e34bb960e01b81529050fd5b5082903461020157816003193601126102015761101b6117a0565b825460ff8116156111845781516370a0823160e01b815230818601526020949093909160081c6001600160a01b03168585602481845afa94851561114b578295611155575b506110a1670de0b6b3a76400006110977f0000000000000000000000000000000000000000000000000000000000000000886117cc565b0460035490611815565b94806110f4575b50508060035580808086335af16110bd61186e565b5015610eb1575080518281527f316a0bcd9820c43f9ba8738fd680d536a8ac65080f56f96833f696f6dd5a12fd843392a251908152f35b813b156101c2578451632770a7eb60e21b815230858201908152602081019290925291839183919082908490829060400103925af1801561114b57908291156110a85761114090611624565b6104665780866110a8565b84513d84823e3d90fd5b9094508581813d831161117d575b61116d818361164e565b810103126106b257519386611060565b503d611163565b8151635fd4000d60e11b81528490fd5b838234610201578160031936011261020157517f00000000000000000000000000000000000000000000000000000000000000006001600160a01b03168152602090f35b5082903461020157602090816003193601126101c257833591845460ff8116156113a75783156113975784546001600160a01b039190821633146113875760081c169082516370a0823160e01b815233878201528181602481865afa908115610973579085918791611356575b501061134657670de0b6b3a764000061127e7f0000000000000000000000000000000000000000000000000000000000000000866117cc565b0491600254838110611336578361129491611845565b600255803b15611332578351632770a7eb60e21b815233818901908152602081018790529091879183919082908490829060400103925af180156109735761131f575b508480808085335af16112e861186e565b501561094f57825193845283015233917faeb4b315a6442ab135da41b9b7b337c712b68e5a6051ef6299965f3e58dbebbb9190a280f35b61132b90959195611624565b93866112d7565b8580fd5b845163224e54d760e01b81528890fd5b82516328f48e2f60e01b81528690fd5b809250838092503d8311611380575b61136f818361164e565b810103126113325784905188611245565b503d611365565b835163086b2ac360e41b81528790fd5b8251632688641b60e21b81528690fd5b8251635fd4000d60e11b81528690fd5b83823461020157602090610c966113cd36611605565b906118d3565b838234610201578160031936011261020157517f00000000000000000000000000000000000000000000000000000000000000006001600160a01b03168152602090f35b83823461020157816003193601126102015761144890611435611670565b905191829160208352602083019061177b565b0390f35b91905061145836611605565b93909260ff8254166115f9575083156115eb5784546001600160a01b039190821633146115dd5761148985856118d3565b34036115cf578461149985612078565b50106115c1576114ab34600354611815565b60035560028410156115ae578461151792602092861560001461158657887f0000000000000000000000000000000000000000000000000000000000000000925b875163a9059cbb60e01b81523393810193845260208401959095529395869485939091849160400190565b0393165af1801561157c57917f78408fb808ae2018d121a91ae47221eb4b85530dc14522ce2ddcb93083e269d69391610eab9361155e575b505191829133953491846118b6565b6115759060203d8111610ee657610ed6818361164e565b503861154f565b82513d87823e3d90fd5b887f0000000000000000000000000000000000000000000000000000000000000000926114ec565b634e487b7160e01b865260219052602485fd5b825163224e54d760e01b8152fd5b82516309c860a960e31b8152fd5b825163086b2ac360e41b8152fd5b9051632688641b60e21b8152fd5b6378e34bb960e01b8152fd5b60409060031901126106b25760043560028110156106b2579060243590565b67ffffffffffffffff811161163857604052565b634e487b7160e01b600052604160045260246000fd5b90601f8019910116810190811067ffffffffffffffff82111761163857604052565b60405190600060019081549182811c9080841693841561174e575b602094858410811461173a578388528794939291811561171a57506001146116be575b50506116bc9250038361164e565b565b60008181527fb10e2d527612073b26eecdfd717e6a320cf44b4afac2b0732d9fcbe2b7fa0cf695935091905b8183106117025750506116bc935082010138806116ae565b855488840185015294850194879450918301916116ea565b9150506116bc94925060ff191682840152151560051b82010138806116ae565b634e487b7160e01b85526022600452602485fd5b91607f169161168b565b60005b83811061176b5750506000910152565b818101518382015260200161175b565b9060209161179481518092818552858086019101611758565b601f01601f1916010190565b6000546001600160a01b031633036117b457565b60405163118cdaa760e01b8152336004820152602490fd5b818102929181159184041417156117df57565b634e487b7160e01b600052601160045260246000fd5b81156117ff570490565b634e487b7160e01b600052601260045260246000fd5b919082018092116117df57565b90600282101561182f5752565b634e487b7160e01b600052602160045260246000fd5b919082039182116117df57565b67ffffffffffffffff811161163857601f01601f191660200190565b3d15611899573d9061187f82611852565b9161188d604051938461164e565b82523d6000602084013e565b606090565b908160209103126106b2575180151581036106b25790565b6040919493926118ca826060810197611822565b60208201520152565b6118dc81612078565b5090828210611cd757600281101561182f57159060008215611c3c57506040516318160ddd60e01b81526020816004817f00000000000000000000000000000000000000000000000000000000000000006001600160a01b03165afa908115611aa257600091611c09575b509061195291611845565b9060009015611ae157506040516318160ddd60e01b81526020907f00000000000000000000000000000000000000000000000000000000000000006001600160a01b0316908281600481855afa918215611aa2578391600093611aae575b506040516370a0823160e01b81523060048201529190829060249082905afa928315611aa257600093611a6d575b5050611a3b611a6993611a35611a11611a0b6ec097ce7bc90715b34b9f10000000009896611a6496611845565b83611815565b611a2f86611a2981611a238588612194565b96611815565b92611815565b90612194565b90611815565b60011c7f00000000000000000000000000000000000000000000000000000000000000006117cc565b6117cc565b0490565b8181949293943d8311611a9b575b611a85818361164e565b8101031261046657505190611a3b611a696119de565b503d611a7b565b6040513d6000823e3d90fd5b9182819492943d8311611ada575b611ac6818361164e565b8101031261046657505190829060246119b0565b503d611abc565b6040516318160ddd60e01b81526020917f00000000000000000000000000000000000000000000000000000000000000006001600160a01b031691908382600481865afa918215611bcc5784908293611bd9575b506040516370a0823160e01b81523060048201529293839060249082905afa938415611bcc578194611b95575b505050611a3b611a6993611a35611a11611b906ec097ce7bc90715b34b9f10000000009896611a6496611845565b611a0b565b909180939450813d8311611bc5575b611bae818361164e565b8101031261046657505190611a3b83611a35611b62565b503d611ba4565b50604051903d90823e3d90fd5b80929350813d8311611c02575b611bf0818361164e565b81010312610201575190836024611b35565b503d611be6565b906020823d8211611c34575b81611c226020938361164e565b81010312610466575051611952611947565b3d9150611c15565b6040516318160ddd60e01b81526020816004817f00000000000000000000000000000000000000000000000000000000000000006001600160a01b03165afa918215611ccb578092611c95575b50509061195291611845565b9091506020823d8211611cc3575b81611cb06020938361164e565b8101031261046657505161195238611c89565b3d9150611ca3565b604051903d90823e3d90fd5b60405163224e54d760e01b8152600490fd5b611cf281612078565b5090600281101561182f57159060008215611fe957506040516318160ddd60e01b81526020816004817f00000000000000000000000000000000000000000000000000000000000000006001600160a01b03165afa908115611aa257600091611fb6575b5090611d6191611845565b9060009015611ea057506040516318160ddd60e01b81526020907f00000000000000000000000000000000000000000000000000000000000000006001600160a01b0316908281600481855afa918215611aa2578391600093611e6d575b506040516370a0823160e01b81523060048201529190829060249082905afa928315611aa257600093611e38575b5050611a3b611a6993611a35611e1a611a0b6ec097ce7bc90715b34b9f10000000009896611a6496611845565b611a2f86611e3281611e2c8588612194565b96611845565b92611845565b8181949293943d8311611e66575b611e50818361164e565b8101031261046657505190611a3b611a69611ded565b503d611e46565b9182819492943d8311611e99575b611e85818361164e565b810103126104665750519082906024611dbf565b503d611e7b565b6040516318160ddd60e01b81526020917f00000000000000000000000000000000000000000000000000000000000000006001600160a01b031691908382600481865afa918215611bcc5784908293611f86575b506040516370a0823160e01b81523060048201529293839060249082905afa938415611bcc578194611f4f575b505050611a3b611a6993611a35611e1a611b906ec097ce7bc90715b34b9f10000000009896611a6496611845565b909180939450813d8311611f7f575b611f68818361164e565b8101031261046657505190611a3b83611a35611f21565b503d611f5e565b80929350813d8311611faf575b611f9d818361164e565b81010312610201575190836024611ef4565b503d611f93565b906020823d8211611fe1575b81611fcf6020938361164e565b81010312610466575051611d61611d56565b3d9150611fc2565b6040516318160ddd60e01b81526020816004817f00000000000000000000000000000000000000000000000000000000000000006001600160a01b03165afa918215611ccb578092612042575b505090611d6191611845565b9091506020823d8211612070575b8161205d6020938361164e565b81010312610466575051611d6138612036565b3d9150612050565b6040516370a0823160e01b8082523060048301526020939290916001600160a01b039085816024817f000000000000000000000000000000000000000000000000000000000000000086165afa938415611aa2578691600095612162575b5060246040518094819382523060048301527f0000000000000000000000000000000000000000000000000000000000000000165afa948515611aa257600095612131575b5050600281101561182f5761212e579190565b90565b8181969293963d831161215b575b612149818361164e565b8101031261046657505192388061211b565b503d61213f565b9182819692963d831161218d575b61217a818361164e565b81010312610466575085905193386120d6565b503d612170565b9080156121be57670de0b6b3a7640000918281029281840414901517156117df5761212e916117f5565b50506706f05b59d3b2000090565b6020818303126106b25780519067ffffffffffffffff82116106b2570181601f820112156106b25780516121ff81611852565b9261220d604051948561164e565b818452602082840101116106b25761212e916020808501910161175856fea26469706673582212203608d9f2dee5868b373c11125ad3634237f6446dda21e09593fb26677fadc56e64736f6c6343000814003360406080815234620003d65762000d86803803806200001e81620003db565b9283398101608082820312620003d65781516001600160401b039290838111620003d657826200005091830162000401565b906020928382015190858211620003d6576200006e91830162000401565b8186015190926001600160a01b038216929091839003620003d65760600151948151818111620002d6576003908154906001948583811c93168015620003cb575b89841014620003b5578190601f938481116200035f575b508990848311600114620002f857600092620002ec575b505060001982851b1c191690851b1782555b8551928311620002d65760049586548581811c91168015620002cb575b89821014620002b6578281116200026b575b50879184116001146200020057938394918492600095620001f4575b50501b92600019911b1c19161782555b60018060a01b03193381600554161760055560065416176006553315620001dd5760025490838201809211620001c857506000917fddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef9160025533835282815284832084815401905584519384523393a3516109129081620004748239f35b601190634e487b7160e01b6000525260246000fd5b602490600085519163ec442f0560e01b8352820152fd5b0151935038806200013a565b9190601f198416928760005284896000209460005b8b8983831062000253575050501062000238575b50505050811b0182556200014a565b01519060f884600019921b161c191690553880808062000229565b86860151895590970196948501948893500162000215565b87600052886000208380870160051c8201928b8810620002ac575b0160051c019086905b8281106200029f5750506200011e565b600081550186906200028f565b9250819262000286565b602288634e487b7160e01b6000525260246000fd5b90607f16906200010c565b634e487b7160e01b600052604160045260246000fd5b015190503880620000dd565b90879350601f19831691866000528b6000209260005b8d8282106200034857505084116200032f575b505050811b018255620000ef565b015160001983871b60f8161c1916905538808062000321565b8385015186558b979095019493840193016200030e565b90915084600052896000208480850160051c8201928c8610620003ab575b918991869594930160051c01915b8281106200039b575050620000c6565b600081558594508991016200038b565b925081926200037d565b634e487b7160e01b600052602260045260246000fd5b92607f1692620000af565b600080fd5b6040519190601f01601f191682016001600160401b03811183821017620002d657604052565b919080601f84011215620003d65782516001600160401b038111620002d65760209062000437601f8201601f19168301620003db565b92818452828287010111620003d65760005b8181106200045f57508260009394955001015290565b85810183015184820184015282016200044956fe608060408181526004918236101561001657600080fd5b600092833560e01c91826306fdde03146106ac57508163095ea7b31461060257816318160ddd146105e357816323b872dd146104d0578163313ce567146104b457816340c10f19146103ec5781635b8bec55146103c357816370a082311461038c57816395d89b411461026d5781639dc29fac1461017d578163a9059cbb1461012757508063dd62ed3e146100df5763def114b6146100b457600080fd5b346100db57816003193601126100db5760055490516001600160a01b039091168152602090f35b5080fd5b50346100db57806003193601126100db57806020926100fc6107cd565b6101046107e8565b6001600160a01b0391821683526001865283832091168252845220549051908152f35b82843461017a578160031936011261017a57506101426107cd565b9160018060a01b0360065416331461016c575061016560209260243590336107fe565b5160018152f35b905163ec0511b360e01b8152fd5b80fd5b839150346100db57826003193601126100db576101986107cd565b6005549091602435916001600160a01b03908116330361025e578316928315610247578385528460205285852054918383106102135750508184957fddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef936020938688528785520381872055816002540360025551908152a380f35b865163391434e360e21b81526001600160a01b03909216908201908152602081018390526040810184905281906060010390fd5b8551634b637e8f60e11b8152808301869052602490fd5b508451631e29ea2960e11b8152fd5b8383346100db57816003193601126100db57805190828454600181811c90808316928315610382575b602093848410811461036f5783885290811561035357506001146102fe575b505050829003601f01601f191682019267ffffffffffffffff8411838510176102eb57508291826102e7925282610784565b0390f35b634e487b7160e01b815260418552602490fd5b8787529192508591837f8a35acfbc15ff81a39ae7d344fd709f28e8600b4aa8c65c6b64bfe7fe36bd19b5b83851061033f57505050508301018580806102b5565b805488860183015293019284908201610329565b60ff1916878501525050151560051b84010190508580806102b5565b634e487b7160e01b895260228a52602489fd5b91607f1691610296565b5050346100db5760203660031901126100db5760209181906001600160a01b036103b46107cd565b16815280845220549051908152f35b5050346100db57816003193601126100db5760065490516001600160a01b039091168152602090f35b919050346104b057806003193601126104b0576104076107cd565b60055460243592916001600160a01b0391821633036104a0571692831561048b5760025490838201809211610478575084927fddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef9260209260025585855284835280852082815401905551908152a380f35b634e487b7160e01b865260119052602485fd5b84602492519163ec442f0560e01b8352820152fd5b825163294c9fd360e01b81528590fd5b8280fd5b5050346100db57816003193601126100db576020905160128152f35b9050823461017a57606036600319011261017a576104ec6107cd565b6104f46107e8565b60065460443594919391906001600160a01b03848116911681146105d457808352600160205286832033845260205286832054916000198303610540575b6020886101658989896107fe565b8683106105a857811561059157331561057a5750825260016020908152868320338452815291869020908590039055829061016587610532565b8751634a1406b160e11b8152908101849052602490fd5b875163e602df0560e01b8152908101849052602490fd5b8751637dc7a0d960e11b8152339181019182526020820193909352604081018790528291506060010390fd5b50855163ec0511b360e01b8152fd5b5050346100db57816003193601126100db576020906002549051908152f35b9050346104b057816003193601126104b05761061c6107cd565b602435903315610695576001600160a01b031691821561067e57508083602095338152600187528181208582528752205582519081527f8c5be1e5ebec7d5bd14f71427d1e84f3dd0314c0f7b2291e5b200ac8c7c3b925843392a35160018152f35b8351634a1406b160e11b8152908101859052602490fd5b835163e602df0560e01b8152808401869052602490fd5b849084346104b057826003193601126104b05782600354600181811c9080831692831561077a575b602093848410811461036f57838852908115610353575060011461072457505050829003601f01601f191682019267ffffffffffffffff8411838510176102eb57508291826102e7925282610784565b600387529192508591837fc2575a0e9e593c00f959f8c92f12db2869c3395a3b0502d05e2516446f71f85b5b83851061076657505050508301018580806102b5565b805488860183015293019284908201610750565b91607f16916106d4565b6020808252825181830181905290939260005b8281106107b957505060409293506000838284010152601f8019910116010190565b818101860151848201604001528501610797565b600435906001600160a01b03821682036107e357565b600080fd5b602435906001600160a01b03821682036107e357565b916001600160a01b038084169283156108c357169283156108aa5760009083825281602052604082205490838210610878575091604082827fddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef958760209652828652038282205586815220818154019055604051908152a3565b60405163391434e360e21b81526001600160a01b03919091166004820152602481019190915260448101839052606490fd5b60405163ec442f0560e01b815260006004820152602490fd5b604051634b637e8f60e11b815260006004820152602490fdfea2646970667358221220a4188dec5a24c1236a03179956af74460a716e3f3847468e38620d7a4b63d27164736f6c63430008140033",
+  "deployedBytecode": "0x608060408181526004908136101561001657600080fd5b600092833560e01c90816306a9cd5e1461144c5750806314926d98146114175780631816ca6f146113d35780632dc7fd76146113b75780634c5b59a5146111d85780635cb2deb51461119457806365e23abc1461100057806370a38aee14610d3b578063715018a614610ce157806379b3d94a14610c9d5780637c1bb47e14610c7a578063892d0f5014610b385780638da5cb5b14610b105780638dfeb95214610af1578063910ec81b14610ab657806391c721e314610a8a5780639c8f9f231461074a5780639f615ee114610469578063aa7a939914610443578063ac3b90bb14610408578063df592ec3146103e9578063e8078d9414610205578063f1ce1640146101c65763f2fde38b1461012c57600080fd5b346101c25760203660031901126101c2576001600160a01b038235818116939192908490036101be5761015d6117a0565b83156101a8575050600054826bffffffffffffffffffffffff60a01b821617600055167f8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e0600080a380f35b51631e4fbdf760e01b8152908101849052602490fd5b8480fd5b8280fd5b838234610201578160031936011261020157602090517f00000000000000000000000000000000000000000000000000000000000000008152f35b5080fd5b50826003193601126101c2576102196117a0565b60ff8254166103dc5734156103cf57670de0b6b3a764000080340290348204036103bc5761026984917f0000000000000000000000000000000000000000000000000000000000000000906117f5565b9261027634600254611815565b6002556001600160a01b037f000000000000000000000000000000000000000000000000000000000000000081169190823b1561039a5784516340c10f1960e01b80825230848301908152602081018990529094869183919082908490829060400103925af180156103b25790859161039e575b50507f00000000000000000000000000000000000000000000000000000000000000001691823b1561039a578451908152309181019182526020820186905291839183919082908490829060400103925af180156103905761037c575b5050807fac1d76749e5447b7b16f5ab61447e1bd502f3bb4807af3b28e620d1700a6ee4591519234845260208401523392a280f35b61038590611624565b6101c2578238610347565b83513d84823e3d90fd5b8380fd5b6103a790611624565b61039a5783386102ea565b86513d87823e3d90fd5b634e487b7160e01b845260118352602484fd5b51632688641b60e21b8152fd5b516378e34bb960e01b8152fd5b8382346102015781600319360112610201576020906002549051908152f35b838234610201578160031936011261020157602090517f00000000000000000000000000000000000000000000000000000000000000008152f35b5082346104665780600319360112610466575060ff602092541690519015158152f35b80fd5b50829034610201578160031936011261020157610484611670565b600254600354845484516306fdde0360e01b80825294966001600160a01b03928316959394937f00000000000000000000000000000000000000000000000000000000000000008416917f000000000000000000000000000000000000000000000000000000000000000085169181858d81865afa94851561072457829561072e575b50895190815281818d81875afa908115610724578291610702575b508951996370a0823160e01b9c8d8c5230818d015260209d8e8d602481895afa9c8d156106f8578f90869e6106c9575b5083519182523083830152816024818a5afa9485156106be579461068a575b50549581519d8e809e610200808352820161058b9161177b565b9181830391015261059b9161177b565b908c8203908d01526105ac9161177b565b98857f00000000000000000000000000000000000000000000000000000000000000001660608c01527f000000000000000000000000000000000000000000000000000000000000000060808c015260a08b015260c08a015260ff8316151560e08a015261010089015261012088015260081c166101408601526101608501526101808401526101a08301527f00000000000000000000000000000000000000000000000000000000000000006101c08301527f00000000000000000000000000000000000000000000000000000000000000006101e08301520390f35b9093508d81813d83116106b7575b6106a2818361164e565b810103126106b25751928e610571565b600080fd5b503d610698565b8351903d90823e3d90fd5b809e50813d83116106f1575b6106df818361164e565b810103126106b2578e9c519c38610552565b503d6106d5565b83513d87823e3d90fd5b61071e91503d8084833e610716818361164e565b8101906121cc565b8c610522565b8a513d84823e3d90fd5b6107439195503d8084833e610716818361164e565b938c610507565b5082903461020157602090816003193601126101c25783359161076b6117a0565b60ff855416610a7a578215610a6a57670de0b6b3a76400008302670de0b6b3a763ffff1984820401610a57576107c2907f0000000000000000000000000000000000000000000000000000000000000000906117f5565b82516370a0823160e01b8082523088830152919291906001600160a01b037f00000000000000000000000000000000000000000000000000000000000000008116918481602481865afa908115610a4d579086918a91610a1c575b50106109fe577f00000000000000000000000000000000000000000000000000000000000000001691855190815230898201528381602481865afa9081156109955790859189916109cd575b50106109af5760025486811061099f578661088391611845565b600255803b1561097d578451632770a7eb60e21b80825230828b01908152602081018790529092899183919082908490829060400103925af1801561099557908891610981575b5050813b1561097d57845190815230818901908152602081018590529091879183919082908490829060400103925af180156109735790869161095f575b5080808087335af161091861186e565b501561094f57825193845283015233917f96cd817c6329656790ef8fba7675405193677d39619571282f5e21f3a98cd0599190a280f35b8251632fdb18b560e01b81528690fd5b61096890611624565b6101be578487610908565b84513d88823e3d90fd5b8680fd5b61098a90611624565b61097d5786896108ca565b86513d8a823e3d90fd5b855163224e54d760e01b81528990fd5b845163a4d71b8160e01b81526001818a015260248101859052604490fd5b809250858092503d83116109f7575b6109e6818361164e565b810103126106b2578490518a610869565b503d6109dc565b855163a4d71b8160e01b81526000818b015260248101869052604490fd5b809250868092503d8311610a46575b610a35818361164e565b810103126106b2578590518b61081d565b503d610a2b565b87513d8b823e3d90fd5b634e487b7160e01b855260118652602485fd5b8151632688641b60e21b81528590fd5b81516378e34bb960e01b81528590fd5b5090346101c257826003193601126101c25754905160089190911c6001600160a01b0316815260209150f35b838234610201578160031936011261020157602090517f00000000000000000000000000000000000000000000000000000000000000008152f35b8382346102015781600319360112610201576020906003549051908152f35b838234610201578160031936011261020157905490516001600160a01b039091168152602090f35b508290346102015760203660031901126102015782359060028210156101c257835460ff8116610a7a576001600160a01b03907f000000000000000000000000000000000000000000000000000000000000000082163303610c6a57948394957f54abe5cff8746fc59eefd3a10a4e9821354cd951ffef23d64fdb7939b6e2e4199415600014610c2957508054610100600160a81b0319167f000000000000000000000000000000000000000000000000000000000000000060081b610100600160a81b03161781555b600160ff1982541617809155610c1a83518096611822565b60081c1660208401523392a280f35b610100600160a81b0319167f000000000000000000000000000000000000000000000000000000000000000060081b610100600160a81b0316178155610c02565b825163d101b32160e01b81528690fd5b83823461020157602090610c96610c9036611605565b90611ce9565b9051908152f35b838234610201578160031936011261020157517f00000000000000000000000000000000000000000000000000000000000000006001600160a01b03168152602090f35b8334610466578060031936011261046657610cfa6117a0565b600080546001600160a01b0319811682556001600160a01b03167f8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e08280a380f35b5090346101c257610d4b36611605565b909260ff835416610ff1578115610fe25784546001600160a01b039081163314610fd2576002851015610fbf5784610f99577f00000000000000000000000000000000000000000000000000000000000000005b169281516370a0823160e01b815233828201526020908181602481895afa908115610eed578891610f6c575b50848110610f5057508251636eb1769f60e11b815233838201523060248201528181604481895afa908115610eed578891610f23575b50848110610f075750610e148487611ce9565b94600354868110610ef7578891610e2c888593611845565b60035560648651809481936323b872dd60e01b835233898401523060248401528a60448401525af18015610eed57610ebf575b50508580808087335af1610e7161186e565b5015610eb1575090610eab7fdb6c1cc84b96330a9be015b7f4d49df42a035945bf4bc3423e48a6e4259dbb7b9392519283923396846118b6565b0390a280f35b9051632fdb18b560e01b8152fd5b81610ede92903d10610ee6575b610ed6818361164e565b81019061189e565b503880610e5f565b503d610ecc565b84513d8a823e3d90fd5b845163224e54d760e01b81528490fd5b90508360449351926377594e6960e01b84528301526024820152fd5b90508181813d8311610f49575b610f3a818361164e565b810103126106b2575138610e01565b503d610f30565b905083604493519263053ab6d560e21b84528301526024820152fd5b90508181813d8311610f92575b610f83818361164e565b810103126106b2575138610dcb565b503d610f79565b7f0000000000000000000000000000000000000000000000000000000000000000610d9f565b634e487b7160e01b865260218452602486fd5b815163086b2ac360e41b81528490fd5b51632688641b60e21b81529050fd5b516378e34bb960e01b81529050fd5b5082903461020157816003193601126102015761101b6117a0565b825460ff8116156111845781516370a0823160e01b815230818601526020949093909160081c6001600160a01b03168585602481845afa94851561114b578295611155575b506110a1670de0b6b3a76400006110977f0000000000000000000000000000000000000000000000000000000000000000886117cc565b0460035490611815565b94806110f4575b50508060035580808086335af16110bd61186e565b5015610eb1575080518281527f316a0bcd9820c43f9ba8738fd680d536a8ac65080f56f96833f696f6dd5a12fd843392a251908152f35b813b156101c2578451632770a7eb60e21b815230858201908152602081019290925291839183919082908490829060400103925af1801561114b57908291156110a85761114090611624565b6104665780866110a8565b84513d84823e3d90fd5b9094508581813d831161117d575b61116d818361164e565b810103126106b257519386611060565b503d611163565b8151635fd4000d60e11b81528490fd5b838234610201578160031936011261020157517f00000000000000000000000000000000000000000000000000000000000000006001600160a01b03168152602090f35b5082903461020157602090816003193601126101c257833591845460ff8116156113a75783156113975784546001600160a01b039190821633146113875760081c169082516370a0823160e01b815233878201528181602481865afa908115610973579085918791611356575b501061134657670de0b6b3a764000061127e7f0000000000000000000000000000000000000000000000000000000000000000866117cc565b0491600254838110611336578361129491611845565b600255803b15611332578351632770a7eb60e21b815233818901908152602081018790529091879183919082908490829060400103925af180156109735761131f575b508480808085335af16112e861186e565b501561094f57825193845283015233917faeb4b315a6442ab135da41b9b7b337c712b68e5a6051ef6299965f3e58dbebbb9190a280f35b61132b90959195611624565b93866112d7565b8580fd5b845163224e54d760e01b81528890fd5b82516328f48e2f60e01b81528690fd5b809250838092503d8311611380575b61136f818361164e565b810103126113325784905188611245565b503d611365565b835163086b2ac360e41b81528790fd5b8251632688641b60e21b81528690fd5b8251635fd4000d60e11b81528690fd5b83823461020157602090610c966113cd36611605565b906118d3565b838234610201578160031936011261020157517f00000000000000000000000000000000000000000000000000000000000000006001600160a01b03168152602090f35b83823461020157816003193601126102015761144890611435611670565b905191829160208352602083019061177b565b0390f35b91905061145836611605565b93909260ff8254166115f9575083156115eb5784546001600160a01b039190821633146115dd5761148985856118d3565b34036115cf578461149985612078565b50106115c1576114ab34600354611815565b60035560028410156115ae578461151792602092861560001461158657887f0000000000000000000000000000000000000000000000000000000000000000925b875163a9059cbb60e01b81523393810193845260208401959095529395869485939091849160400190565b0393165af1801561157c57917f78408fb808ae2018d121a91ae47221eb4b85530dc14522ce2ddcb93083e269d69391610eab9361155e575b505191829133953491846118b6565b6115759060203d8111610ee657610ed6818361164e565b503861154f565b82513d87823e3d90fd5b887f0000000000000000000000000000000000000000000000000000000000000000926114ec565b634e487b7160e01b865260219052602485fd5b825163224e54d760e01b8152fd5b82516309c860a960e31b8152fd5b825163086b2ac360e41b8152fd5b9051632688641b60e21b8152fd5b6378e34bb960e01b8152fd5b60409060031901126106b25760043560028110156106b2579060243590565b67ffffffffffffffff811161163857604052565b634e487b7160e01b600052604160045260246000fd5b90601f8019910116810190811067ffffffffffffffff82111761163857604052565b60405190600060019081549182811c9080841693841561174e575b602094858410811461173a578388528794939291811561171a57506001146116be575b50506116bc9250038361164e565b565b60008181527fb10e2d527612073b26eecdfd717e6a320cf44b4afac2b0732d9fcbe2b7fa0cf695935091905b8183106117025750506116bc935082010138806116ae565b855488840185015294850194879450918301916116ea565b9150506116bc94925060ff191682840152151560051b82010138806116ae565b634e487b7160e01b85526022600452602485fd5b91607f169161168b565b60005b83811061176b5750506000910152565b818101518382015260200161175b565b9060209161179481518092818552858086019101611758565b601f01601f1916010190565b6000546001600160a01b031633036117b457565b60405163118cdaa760e01b8152336004820152602490fd5b818102929181159184041417156117df57565b634e487b7160e01b600052601160045260246000fd5b81156117ff570490565b634e487b7160e01b600052601260045260246000fd5b919082018092116117df57565b90600282101561182f5752565b634e487b7160e01b600052602160045260246000fd5b919082039182116117df57565b67ffffffffffffffff811161163857601f01601f191660200190565b3d15611899573d9061187f82611852565b9161188d604051938461164e565b82523d6000602084013e565b606090565b908160209103126106b2575180151581036106b25790565b6040919493926118ca826060810197611822565b60208201520152565b6118dc81612078565b5090828210611cd757600281101561182f57159060008215611c3c57506040516318160ddd60e01b81526020816004817f00000000000000000000000000000000000000000000000000000000000000006001600160a01b03165afa908115611aa257600091611c09575b509061195291611845565b9060009015611ae157506040516318160ddd60e01b81526020907f00000000000000000000000000000000000000000000000000000000000000006001600160a01b0316908281600481855afa918215611aa2578391600093611aae575b506040516370a0823160e01b81523060048201529190829060249082905afa928315611aa257600093611a6d575b5050611a3b611a6993611a35611a11611a0b6ec097ce7bc90715b34b9f10000000009896611a6496611845565b83611815565b611a2f86611a2981611a238588612194565b96611815565b92611815565b90612194565b90611815565b60011c7f00000000000000000000000000000000000000000000000000000000000000006117cc565b6117cc565b0490565b8181949293943d8311611a9b575b611a85818361164e565b8101031261046657505190611a3b611a696119de565b503d611a7b565b6040513d6000823e3d90fd5b9182819492943d8311611ada575b611ac6818361164e565b8101031261046657505190829060246119b0565b503d611abc565b6040516318160ddd60e01b81526020917f00000000000000000000000000000000000000000000000000000000000000006001600160a01b031691908382600481865afa918215611bcc5784908293611bd9575b506040516370a0823160e01b81523060048201529293839060249082905afa938415611bcc578194611b95575b505050611a3b611a6993611a35611a11611b906ec097ce7bc90715b34b9f10000000009896611a6496611845565b611a0b565b909180939450813d8311611bc5575b611bae818361164e565b8101031261046657505190611a3b83611a35611b62565b503d611ba4565b50604051903d90823e3d90fd5b80929350813d8311611c02575b611bf0818361164e565b81010312610201575190836024611b35565b503d611be6565b906020823d8211611c34575b81611c226020938361164e565b81010312610466575051611952611947565b3d9150611c15565b6040516318160ddd60e01b81526020816004817f00000000000000000000000000000000000000000000000000000000000000006001600160a01b03165afa918215611ccb578092611c95575b50509061195291611845565b9091506020823d8211611cc3575b81611cb06020938361164e565b8101031261046657505161195238611c89565b3d9150611ca3565b604051903d90823e3d90fd5b60405163224e54d760e01b8152600490fd5b611cf281612078565b5090600281101561182f57159060008215611fe957506040516318160ddd60e01b81526020816004817f00000000000000000000000000000000000000000000000000000000000000006001600160a01b03165afa908115611aa257600091611fb6575b5090611d6191611845565b9060009015611ea057506040516318160ddd60e01b81526020907f00000000000000000000000000000000000000000000000000000000000000006001600160a01b0316908281600481855afa918215611aa2578391600093611e6d575b506040516370a0823160e01b81523060048201529190829060249082905afa928315611aa257600093611e38575b5050611a3b611a6993611a35611e1a611a0b6ec097ce7bc90715b34b9f10000000009896611a6496611845565b611a2f86611e3281611e2c8588612194565b96611845565b92611845565b8181949293943d8311611e66575b611e50818361164e565b8101031261046657505190611a3b611a69611ded565b503d611e46565b9182819492943d8311611e99575b611e85818361164e565b810103126104665750519082906024611dbf565b503d611e7b565b6040516318160ddd60e01b81526020917f00000000000000000000000000000000000000000000000000000000000000006001600160a01b031691908382600481865afa918215611bcc5784908293611f86575b506040516370a0823160e01b81523060048201529293839060249082905afa938415611bcc578194611f4f575b505050611a3b611a6993611a35611e1a611b906ec097ce7bc90715b34b9f10000000009896611a6496611845565b909180939450813d8311611f7f575b611f68818361164e565b8101031261046657505190611a3b83611a35611f21565b503d611f5e565b80929350813d8311611faf575b611f9d818361164e565b81010312610201575190836024611ef4565b503d611f93565b906020823d8211611fe1575b81611fcf6020938361164e565b81010312610466575051611d61611d56565b3d9150611fc2565b6040516318160ddd60e01b81526020816004817f00000000000000000000000000000000000000000000000000000000000000006001600160a01b03165afa918215611ccb578092612042575b505090611d6191611845565b9091506020823d8211612070575b8161205d6020938361164e565b81010312610466575051611d6138612036565b3d9150612050565b6040516370a0823160e01b8082523060048301526020939290916001600160a01b039085816024817f000000000000000000000000000000000000000000000000000000000000000086165afa938415611aa2578691600095612162575b5060246040518094819382523060048301527f0000000000000000000000000000000000000000000000000000000000000000165afa948515611aa257600095612131575b5050600281101561182f5761212e579190565b90565b8181969293963d831161215b575b612149818361164e565b8101031261046657505192388061211b565b503d61213f565b9182819692963d831161218d575b61217a818361164e565b81010312610466575085905193386120d6565b503d612170565b9080156121be57670de0b6b3a7640000918281029281840414901517156117df5761212e916117f5565b50506706f05b59d3b2000090565b6020818303126106b25780519067ffffffffffffffff82116106b2570181601f820112156106b25780516121ff81611852565b9261220d604051948561164e565b818452602082840101116106b25761212e916020808501910161175856fea26469706673582212203608d9f2dee5868b373c11125ad3634237f6446dda21e09593fb26677fadc56e64736f6c63430008140033",
+  "devdoc": {
+    "errors": {
+      "OwnableInvalidOwner(address)": [
+        {
+          "details": "The owner is not a valid owner account. (eg. `address(0)`)"
+        }
+      ],
+      "OwnableUnauthorizedAccount(address)": [
+        {
+          "details": "The caller account is not authorized to perform an operation."
+        }
+      ]
+    },
+    "kind": "dev",
+    "methods": {
+      "addLiquidity()": {
+        "details": "Only the owner can add liquidity and only if the prediction is not reported"
+      },
+      "buyTokensWithETH(uint8,uint256)": {
+        "params": {
+          "_amountTokenToBuy": "Amount of tokens to purchase",
+          "_outcome": "The possible outcome (YES or NO) to buy tokens for"
+        }
+      },
+      "getBuyPriceInEth(uint8,uint256)": {
+        "params": {
+          "_outcome": "The possible outcome (YES or NO) to buy tokens for",
+          "_tradingAmount": "The amount of tokens to buy"
+        },
+        "returns": {
+          "_0": "The total ETH price"
+        }
+      },
+      "getSellPriceInEth(uint8,uint256)": {
+        "params": {
+          "_outcome": "The possible outcome (YES or NO) to sell tokens for",
+          "_tradingAmount": "The amount of tokens to sell"
+        },
+        "returns": {
+          "_0": "The total ETH price"
+        }
+      },
+      "owner()": {
+        "details": "Returns the address of the current owner."
+      },
+      "redeemWinningTokens(uint256)": {
+        "details": "Only if the prediction is resolved",
+        "params": {
+          "_amount": "The amount of winning tokens to redeem"
+        }
+      },
+      "removeLiquidity(uint256)": {
+        "details": "Only the owner can remove liquidity and only if the prediction is not reported",
+        "params": {
+          "_ethToWithdraw": "Amount of ETH to withdraw from liquidity pool"
+        }
+      },
+      "renounceOwnership()": {
+        "details": "Leaves the contract without owner. It will not be possible to call `onlyOwner` functions. Can only be called by the current owner. NOTE: Renouncing ownership will leave the contract without an owner, thereby disabling any functionality that is only available to the owner."
+      },
+      "report(uint8)": {
+        "details": "Only the oracle can report the winning outcome and only if the prediction is not reported",
+        "params": {
+          "_winningOutcome": "The winning outcome (YES or NO)"
+        }
+      },
+      "resolveMarketAndWithdraw()": {
+        "details": "Only callable by the owner and only if the prediction is resolved",
+        "returns": {
+          "ethRedeemed": "The amount of ETH redeemed"
+        }
+      },
+      "sellTokensForEth(uint8,uint256)": {
+        "params": {
+          "_outcome": "The possible outcome (YES or NO) to sell tokens for",
+          "_tradingAmount": "The amount of tokens to sell"
+        }
+      },
+      "transferOwnership(address)": {
+        "details": "Transfers ownership of the contract to a new account (`newOwner`). Can only be called by the current owner."
+      }
+    },
+    "version": 1
+  },
+  "userdoc": {
+    "errors": {
+      "PredictionMarket__MustProvideETHForInitialLiquidity()": [
+        {
+          "notice": "Errors //////"
+        }
+      ]
+    },
+    "events": {
+      "TokensPurchased(address,uint8,uint256,uint256)": {
+        "notice": "Events //////"
+      }
+    },
+    "kind": "user",
+    "methods": {
+      "addLiquidity()": {
+        "notice": "Add liquidity to the prediction market and mint tokens"
+      },
+      "buyTokensWithETH(uint8,uint256)": {
+        "notice": "Buy prediction outcome tokens with ETH, need to call priceInETH function first to get right amount of tokens to buy"
+      },
+      "getBuyPriceInEth(uint8,uint256)": {
+        "notice": "Calculate the total ETH price for buying tokens"
+      },
+      "getPrediction()": {
+        "notice": "Get the prediction details"
+      },
+      "getSellPriceInEth(uint8,uint256)": {
+        "notice": "Calculate the total ETH price for selling tokens"
+      },
+      "i_oracle()": {
+        "notice": "Checkpoint 2 ///"
+      },
+      "i_yesToken()": {
+        "notice": "Checkpoint 3 ///"
+      },
+      "redeemWinningTokens(uint256)": {
+        "notice": "Redeem winning tokens for ETH after prediction is resolved, winning tokens are burned and user receives ETH"
+      },
+      "removeLiquidity(uint256)": {
+        "notice": "Remove liquidity from the prediction market and burn respective tokens, if you remove liquidity before prediction ends you got no share of lpReserve"
+      },
+      "report(uint8)": {
+        "notice": "Report the winning outcome for the prediction"
+      },
+      "resolveMarketAndWithdraw()": {
+        "notice": "Owner of contract can redeem winning tokens held by the contract after prediction is resolved and get ETH from the contract including LP revenue and collateral back"
+      },
+      "s_isReported()": {
+        "notice": "Checkpoint 5 ///"
+      },
+      "sellTokensForEth(uint8,uint256)": {
+        "notice": "Sell prediction outcome tokens for ETH, need to call priceInETH function first to get right amount of tokens to buy"
+      }
+    },
+    "version": 1
+  },
+  "storageLayout": {
+    "storage": [
+      {
+        "astId": 8,
+        "contract": "contracts/PredictionMarket.sol:PredictionMarket",
+        "label": "_owner",
+        "offset": 0,
+        "slot": "0",
+        "type": "t_address"
+      },
+      {
+        "astId": 1005,
+        "contract": "contracts/PredictionMarket.sol:PredictionMarket",
+        "label": "s_question",
+        "offset": 0,
+        "slot": "1",
+        "type": "t_string_storage"
+      },
+      {
+        "astId": 1007,
+        "contract": "contracts/PredictionMarket.sol:PredictionMarket",
+        "label": "s_ethCollateral",
+        "offset": 0,
+        "slot": "2",
+        "type": "t_uint256"
+      },
+      {
+        "astId": 1009,
+        "contract": "contracts/PredictionMarket.sol:PredictionMarket",
+        "label": "s_lpTradingRevenue",
+        "offset": 0,
+        "slot": "3",
+        "type": "t_uint256"
+      },
+      {
+        "astId": 1019,
+        "contract": "contracts/PredictionMarket.sol:PredictionMarket",
+        "label": "s_isReported",
+        "offset": 0,
+        "slot": "4",
+        "type": "t_bool"
+      },
+      {
+        "astId": 1022,
+        "contract": "contracts/PredictionMarket.sol:PredictionMarket",
+        "label": "s_winningToken",
+        "offset": 1,
+        "slot": "4",
+        "type": "t_contract(PredictionMarketToken)2448"
+      }
+    ],
+    "types": {
+      "t_address": {
+        "encoding": "inplace",
+        "label": "address",
+        "numberOfBytes": "20"
+      },
+      "t_bool": {
+        "encoding": "inplace",
+        "label": "bool",
+        "numberOfBytes": "1"
+      },
+      "t_contract(PredictionMarketToken)2448": {
+        "encoding": "inplace",
+        "label": "contract PredictionMarketToken",
+        "numberOfBytes": "20"
+      },
+      "t_string_storage": {
+        "encoding": "bytes",
+        "label": "string",
+        "numberOfBytes": "32"
+      },
+      "t_uint256": {
+        "encoding": "inplace",
+        "label": "uint256",
+        "numberOfBytes": "32"
+      }
+    }
+  }
+}

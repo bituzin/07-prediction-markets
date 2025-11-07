@@ -15,6 +15,11 @@ node_modules
 # misc
 .DS_Store
 
+# env files
+.env
+.env.*
+!.env.example
+
 # IDE
 .vscode
 .idea
